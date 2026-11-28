@@ -1,0 +1,45 @@
+# Preparation only: no training is invoked by this pipeline.
+framework: ultralytics
+verified_version: 8.4.56
+task: semantic
+dataset: datasets/magicvision_segmentation_full_v1/releases/approved_v1/dataset.yaml
+taxonomy: configs/semantic_taxonomy_v1.yaml
+model_candidate: models/semantic_preparation/yolo26n-sem.pt
+required_review: approved_masks_and_taxonomy_and_frozen_test
+train:
+  imgsz: 640
+  batch: 2
+  device: '0'
+  seed: 20261105
+  epochs: 100
+  patience: 20
+  workers: 0
+  optimizer: AdamW
+  lr0: 0.0001
+  deterministic: true
+  amp: true
+  cache: false
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  fliplr: 0.5
+  flipud: 0.0
+  degrees: 0.0
+  perspective: 0.0
+  hsv_h: 0.01
+  hsv_s: 0.2
+  hsv_v: 0.2
+project: training/semantic_runs
+metrics: [mIoU, IoU_per_class, pixel_accuracy, mean_class_accuracy]
+ignore_id: 255
+augmentation_policy: Paired image/mask geometry; nearest-neighbor for class maps; ignore padding 255. No vertical flips.
+export:
+  format: onnx
+  imgsz: 640
+  batch: 1
+  opset: 17
+  dynamic: false
+  half: false
+  simplify: false
+  device: cpu
+  android_validation_required: true

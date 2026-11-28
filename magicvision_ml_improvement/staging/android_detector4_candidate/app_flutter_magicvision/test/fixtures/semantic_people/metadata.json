@@ -1,0 +1,254 @@
+{
+  "id": "ADE_val_00000057",
+  "source_sha256": "78cc4677c10dc16ae6cfb8c9e464b6ab12bd5378f2a4c89c19acee39652f4b46",
+  "model_sha256": "466e0c9d6723d13ba0f9e9e17dedc8b46050ea87fb3b3254ef782b0e31ec3c1c",
+  "width": 640,
+  "height": 511,
+  "image_width": 640,
+  "image_height": 511,
+  "gain": 1.0,
+  "pad_left": 0,
+  "pad_top": 64,
+  "thresholds": [
+    0.8,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "class_pixel_counts": [
+    156122,
+    170918,
+    0,
+    0,
+    0
+  ],
+  "raw_detector_detections": [
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.9149792790412903,
+      "bbox": {
+        "left": 0.3684114456176758,
+        "top": 0.1474097563562561,
+        "right": 0.5215240001678467,
+        "bottom": 0.622821128531678
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.8906542062759399,
+      "bbox": {
+        "left": 0.34295015335083007,
+        "top": 0.1428297905072774,
+        "right": 0.4434364318847656,
+        "bottom": 0.5932389649393041
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.8252354860305786,
+      "bbox": {
+        "left": 0.3409376382827759,
+        "top": 0.138763427734375,
+        "right": 0.4478567123413086,
+        "bottom": 0.5995366344713184
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.6656674146652222,
+      "bbox": {
+        "left": 0.49059238433837893,
+        "top": 0.184362362975477,
+        "right": 0.6655114650726318,
+        "bottom": 0.7886716838918787
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.5706507563591003,
+      "bbox": {
+        "left": 0.2532782554626465,
+        "top": 0.10099911923044581,
+        "right": 0.3643196105957031,
+        "bottom": 0.5970161572361179
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.5074402689933777,
+      "bbox": {
+        "left": 0.855616283416748,
+        "top": 0.16451333600247675,
+        "right": 0.9991693496704102,
+        "bottom": 0.9770811196642613
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.4976835548877716,
+      "bbox": {
+        "left": 0.621839952468872,
+        "top": 0.13015161801690925,
+        "right": 0.7429539203643799,
+        "bottom": 0.60936926675636
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.4582078456878662,
+      "bbox": {
+        "left": 0.20689833164215088,
+        "top": 0.17041463534659368,
+        "right": 0.28621840476989746,
+        "bottom": 0.5456782451114542
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.3965464234352112,
+      "bbox": {
+        "left": 0.9070345878601074,
+        "top": 0.5216813358075465,
+        "right": 0.9995909690856933,
+        "bottom": 0.9939564445480675
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.3637908101081848,
+      "bbox": {
+        "left": 0.479505729675293,
+        "top": 0.11919440401976822,
+        "right": 0.5300664901733398,
+        "bottom": 0.24260223448393162
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.34890031814575195,
+      "bbox": {
+        "left": 0.04848219752311707,
+        "top": 0.19406486257414995,
+        "right": 0.15060559511184693,
+        "bottom": 0.49145185317545254
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.3284528851509094,
+      "bbox": {
+        "left": 0.6272371768951416,
+        "top": 0.151779533132415,
+        "right": 0.7967493534088135,
+        "bottom": 0.8818583927042564
+      }
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.3007979393005371,
+      "bbox": {
+        "left": 0.7079336643218994,
+        "top": 0.187763997953232,
+        "right": 0.7869168758392334,
+        "bottom": 0.30617091707054184
+      }
+    }
+  ],
+  "detector_policy": {
+    "schema_version": 1,
+    "taxonomy": "magicvision-campus22-v1",
+    "model_source_sha256": "f09f8e4d007ef563d04fa05b7f5d671e85c9064c59e18bccaa0953628f2291d7",
+    "status": "validation_f0_5_priority4_100epochs",
+    "default_threshold": 0.3,
+    "thresholds": {
+      "person": 0.6,
+      "trash_can": 0.4,
+      "stairs": 0.625,
+      "door": 0.3
+    },
+    "selection_rule": "Per-class maximum F0.5; lowest threshold breaks equal scores",
+    "selection_split": "val",
+    "selection_images": 290,
+    "calibration_source_sha256": "f5925a08bf536f02de846e3805e259cc71a0671cf5b8aaa5e1742fd7050c27b8",
+    "selected_validation_points": {
+      "person": {
+        "threshold": 0.6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 15,
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444444,
+        "ap101": 0.2871287128712871,
+        "ground_truth_boxes": 21,
+        "evaluated_images": 9,
+        "unknown_class_images_excluded": 281,
+        "verified_negative_images": 2,
+        "verified_negative_images_with_fp": 0
+      },
+      "trash_can": {
+        "threshold": 0.4,
+        "tp": 113,
+        "fp": 33,
+        "fn": 139,
+        "precision": 0.773972602739726,
+        "recall": 0.44841269841269843,
+        "f1": 0.5678391959798995,
+        "ap101": 0.38742974860526536,
+        "ground_truth_boxes": 252,
+        "evaluated_images": 257,
+        "unknown_class_images_excluded": 33,
+        "verified_negative_images": 81,
+        "verified_negative_images_with_fp": 7
+      },
+      "stairs": {
+        "threshold": 0.625,
+        "tp": 28,
+        "fp": 2,
+        "fn": 10,
+        "precision": 0.9333333333333333,
+        "recall": 0.7368421052631579,
+        "f1": 0.8235294117647058,
+        "ap101": 0.7174917491749175,
+        "ground_truth_boxes": 38,
+        "evaluated_images": 31,
+        "unknown_class_images_excluded": 259,
+        "verified_negative_images": 0,
+        "verified_negative_images_with_fp": 0
+      },
+      "door": {
+        "threshold": 0.3,
+        "tp": 3,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6,
+        "ap101": 0.4207920792079208,
+        "ground_truth_boxes": 6,
+        "evaluated_images": 5,
+        "unknown_class_images_excluded": 285,
+        "verified_negative_images": 0,
+        "verified_negative_images_with_fp": 0
+      }
+    },
+    "test_used": false,
+    "independent_evaluation": false,
+    "campus_validated": false
+  },
+  "network_ms": 587.0691000018269,
+  "scope": "Desktop ONNX logits and PyTorch decoder parity, no accuracy or phone FPS claim"
+}

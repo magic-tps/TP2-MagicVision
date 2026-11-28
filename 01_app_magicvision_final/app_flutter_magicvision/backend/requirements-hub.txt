@@ -1,0 +1,2 @@
+# Preparation tool only. Keep this out of the offline serving image.
+huggingface_hub==1.6.0

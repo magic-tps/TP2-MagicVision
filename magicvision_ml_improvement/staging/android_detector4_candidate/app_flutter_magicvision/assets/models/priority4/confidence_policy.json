@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "taxonomy": "magicvision-campus22-v1",
+  "model_source_sha256": "f09f8e4d007ef563d04fa05b7f5d671e85c9064c59e18bccaa0953628f2291d7",
+  "status": "validation_f0_5_priority4_100epochs",
+  "default_threshold": 0.3,
+  "thresholds": {
+    "person": 0.6,
+    "trash_can": 0.4,
+    "stairs": 0.625,
+    "door": 0.3
+  },
+  "selection_rule": "Per-class maximum F0.5; lowest threshold breaks equal scores",
+  "selection_split": "val",
+  "selection_images": 290,
+  "calibration_source_sha256": "f5925a08bf536f02de846e3805e259cc71a0671cf5b8aaa5e1742fd7050c27b8",
+  "selected_validation_points": {
+    "person": {
+      "threshold": 0.6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1.0,
+      "recall": 0.2857142857142857,
+      "f1": 0.4444444444444444,
+      "ap101": 0.2871287128712871,
+      "ground_truth_boxes": 21,
+      "evaluated_images": 9,
+      "unknown_class_images_excluded": 281,
+      "verified_negative_images": 2,
+      "verified_negative_images_with_fp": 0
+    },
+    "trash_can": {
+      "threshold": 0.4,
+      "tp": 113,
+      "fp": 33,
+      "fn": 139,
+      "precision": 0.773972602739726,
+      "recall": 0.44841269841269843,
+      "f1": 0.5678391959798995,
+      "ap101": 0.38742974860526536,
+      "ground_truth_boxes": 252,
+      "evaluated_images": 257,
+      "unknown_class_images_excluded": 33,
+      "verified_negative_images": 81,
+      "verified_negative_images_with_fp": 7
+    },
+    "stairs": {
+      "threshold": 0.625,
+      "tp": 28,
+      "fp": 2,
+      "fn": 10,
+      "precision": 0.9333333333333333,
+      "recall": 0.7368421052631579,
+      "f1": 0.8235294117647058,
+      "ap101": 0.7174917491749175,
+      "ground_truth_boxes": 38,
+      "evaluated_images": 31,
+      "unknown_class_images_excluded": 259,
+      "verified_negative_images": 0,
+      "verified_negative_images_with_fp": 0
+    },
+    "door": {
+      "threshold": 0.3,
+      "tp": 3,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.75,
+      "recall": 0.5,
+      "f1": 0.6,
+      "ap101": 0.4207920792079208,
+      "ground_truth_boxes": 6,
+      "evaluated_images": 5,
+      "unknown_class_images_excluded": 285,
+      "verified_negative_images": 0,
+      "verified_negative_images_with_fp": 0
+    }
+  },
+  "test_used": false,
+  "independent_evaluation": false,
+  "campus_validated": false
+}

@@ -1,0 +1,4 @@
+ultralytics==8.4.56
+onnx==1.19.1
+onnxruntime==1.23.2
+# Validation used the existing torch==2.7.1+cu118 environment on CPU.

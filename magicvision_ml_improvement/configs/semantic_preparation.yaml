@@ -1,0 +1,20 @@
+schema_version: 1
+root: ..
+source_dataset: datasets/campus22_full_existing_v1
+dataset: datasets/magicvision_semantic_v1
+reports: reports/semantic_preparation
+taxonomy: configs/semantic_taxonomy_v1.yaml
+seed: 20261105
+phash_radius: 4
+pilot_counts: {train: 210, val: 45, test: 45}
+semantic:
+  checkpoint: models/semantic_preparation/yolo26n-sem.pt
+  imgsz: 1024
+  device: '0'
+  mapping: cityscapes_train_names
+sam:
+  checkpoint: models/semantic_preparation/sam_b.pt
+  imgsz: 1024
+  device: '0'
+fusion:
+  conflict_policy: ignore_and_review

@@ -1,0 +1,13 @@
+{
+  "checkpoint": "../../magicvision_ml_improvement/training/runs/campus22_yolo26m_20260924T095615105578Z/weights/best.pt",
+  "size_bytes": 44066969,
+  "sha256": "d4ed426f5fd9f6e33556ace5378e9211871a5bad8e92d0606a136d72ca567f1a",
+  "checkpoint_ultralytics": "8.4.56",
+  "inspection_torch": "2.7.1+cu118",
+  "model": "YOLO26m",
+  "taxonomy": "magicvision-campus22-v1",
+  "validation_dataset": "../../magicvision_ml_improvement/datasets/campus22_full_existing_v1/data.yaml",
+  "validation_split": "test",
+  "imgsz": 640,
+  "labels": ["person", "car", "motorcycle", "bus", "bicycle", "stairs", "pothole", "pole", "traffic_sign", "obstacle", "trash_can", "ramp", "curb_step", "door", "glass_door", "chair", "table_desk", "backpack", "construction_barrier", "handrail", "cone", "fire_extinguisher"]
+}

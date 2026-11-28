@@ -1,0 +1,18 @@
+# Revisión local con CVAT
+
+Inspección inicial: Docker CLI existe, pero `docker ps` no pudo conectar al motor Linux. No se cambió Docker ni se instaló/inició CVAT. Los ZIP se prepararon para uso posterior. La compatibilidad de estructura/paleta se prueba automáticamente; falta verificar una importación en una sesión real de CVAT.
+
+Instalación futura: seguir la [guía oficial de CVAT Community](https://docs.cvat.ai/docs/administration/basics/installation/) en un directorio separado, con Docker Desktop Linux/WSL2 activo. Inspeccionar primero puertos, volúmenes y configuraciones existentes; no reemplazar archivos compose ajenos. No se requiere servicio cloud de pago.
+
+1. Crear un proyecto/tarea de imágenes con las clases y colores de `datasets/magicvision_semantic_v1/cvat/pilot_labels.json`. `background` negro representa regiones sin anotación; no es la clase entrenable `other_background`.
+2. Subir `pilot_images.zip`. Los nombres SHA256 conservan correspondencia inequívoca. Puede crearse una tarea por split usando `export-cvat --split train --output ...` y equivalentes.
+3. Importar `pilot_annotations.zip` como **Segmentation Mask**. El ZIP contiene `labelmap.txt`, `ImageSets/Segmentation/default.txt` y `SegmentationClass/*.png` RGB. No usar polígonos YOLO de detección como máscaras.
+4. Corregir límites y etiquetas, completar superficies ausentes y revisar todas las regiones 255. No colorear desconocidos con clases conocidas. Ocultamientos: solo píxeles visibles. Revisar interior/exterior, rampas, escalones y puertas transparentes cuidadosamente.
+5. Dejar lo no identificable en negro/background. Si se crea otra etiqueta `unknown`, incorporarla explícitamente a una nueva política de importación; el importador actual rechaza nombres desconocidos.
+6. Exportar **Segmentation Mask**, conservar `labelmap.txt` y los nombres originales. El importador lee colores RGB/paleta P; para L interpreta valores como índices de labelmap, nunca IDs MagicVision directamente. Colores/índices inesperados provocan error.
+7. Después de la revisión humana, completar el template de recibos. Cada registro necesita `id`, `reviewer`, `reviewed_at` ISO, `coverage_complete: true`, `decision`, `image_sha256`, `source_mask_sha256` y `taxonomy_sha256`. `source_mask_sha256` es el hash de los bytes del PNG corregido **dentro del ZIP CVAT**, antes de convertirlo a IDs internos. `decision` puede ser reviewed, approved, needs_correction o rejected. Registrar solo decisiones reales; una revisión de cajas histórica no sirve para aprobar la máscara.
+8. Ejecutar `import-cvat correcciones.zip --reviews recibos.json`. Sin `--reviews`, se importa como `pending_review`. El importador valida todo el ZIP antes de escribir anotaciones y enlaza el recibo al hash del PNG interno convertido.
+9. Ejecutar `validate --require-all`, `previews` y `manifest`. Revisar advertencias; pasar validación estructural no equivale a segmentación correcta. Las correcciones se guardan como PNG inmutables en `annotations/reviewed/versions/`; cada nueva importación conserva los metadatos anteriores en `history/`. Es posible importar primero sin aprobación y después registrar un recibo humano real sobre la misma máscara. El JSON principal apunta a la última revisión.
+10. Aprobar taxonomía y todas las máscaras test antes de `export`. El release copia datos aprobados y congela test. Las máscaras val/test no se usan para evaluar antes de revisión.
+
+Formato oficial: [CVAT Segmentation Mask](https://docs.cvat.ai/docs/dataset_management/formats/format-smask/). El intercambio no transporta atributos de revisión; por eso los recibos y manifiestos se conservan como evidencia separada.

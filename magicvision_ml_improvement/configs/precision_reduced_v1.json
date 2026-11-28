@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source_taxonomy": "magicvision-campus22-v1",
+  "excluded": ["traffic_sign", "obstacle", "handrail", "fire_extinguisher"],
+  "merge": {"glass_door": "door"},
+  "variants": {
+    "campus": {"taxonomy": "magicvision-campus17-v1", "additional_excluded": []},
+    "indoors": {"taxonomy": "magicvision-indoor13-v1", "additional_excluded": ["car", "motorcycle", "bus", "bicycle"]}
+  },
+  "minimum_reviewed_train_scenes": 50,
+  "note": "Candidate training taxonomies. Does not relabel the currently bundled 22-class checkpoint. A generic obstacle is not a catch-all for arbitrary objects."
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "effective_date": "2026-11-18",
+  "user_requirement": "Only verified original public segmentation annotations; campus data only with verifiable human manual masks. Do not train on automatic proposals.",
+  "automatic_proposals_allowed_for_training": false,
+  "assistant_corrections_allowed_for_training": false,
+  "inherited_labels_allowed_without_verified_pixel_source": false,
+  "campus_requires_manual_geometry_and_explicit_human_approval": true,
+  "allowed_public_sources": {
+    "ADE20K_original": "Original MIT ADEChallengeData2016 PNG annotations, with archive and per-file hashes.",
+    "LVIS_v1_original": "Original FAIR LVIS polygons; exhaustive positives and explicit category negatives only."
+  },
+  "quarantined_sources": {
+    "priority4_auto": "Model proposals are visual inspection artifacts, never ground truth.",
+    "campus_inherited": "Previous detection/review labels do not establish manual pixel segmentation.",
+    "Trans10K_mirror": "Excluded from new strict training until original distribution and class-ID lineage are independently matched."
+  },
+  "unknown_pixel_id": 255,
+  "validation_policy": "Source and parent image isolation; quarantine cross-split exact/perceptual duplicates; source mask integrity; keep unannotated pixels unknown."
+}

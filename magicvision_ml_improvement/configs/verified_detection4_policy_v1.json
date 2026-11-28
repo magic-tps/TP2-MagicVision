@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task": "four_class_original_human_detection_partial_coverage",
+  "parent_policy": "configs/verified_training_policy.json",
+  "parent_policy_sha256": "598ec3aac98ad521aabd944ef1e1c55b131cb5ba5b3455e6ca2d540ab0d4d66a",
+  "object_classes": ["person", "trash_can", "stairs", "door"],
+  "automatic_proposals_allowed_for_training": false,
+  "assistant_corrections_allowed_for_training": false,
+  "unapproved_campus_labels_allowed": false,
+  "semantic_connected_components_as_instance_gt_allowed": false,
+  "missing_class_annotations_imply_negative": false,
+  "partial_class_coverage_required_in_training_and_evaluation": true,
+  "allowed_public_sources": {
+    "LVIS_v1_original": {
+      "classes": {"793": "person", "23": "trash_can"},
+      "geometry": "Original human instance annotation bbox, without semantic component derivation or box clipping",
+      "coverage": "A class is exhaustive only when absent from not_exhaustive_category_ids and either annotated positive or explicitly in neg_category_ids",
+      "partitions": "Preserve verified_trash_train_v1 original train/val and protect its281 test photographs; no derived crops",
+      "annotations_reference": "https://www.lvisdataset.org/",
+      "annotations_terms": "LVIS annotations CC BY4.0; photographs retain original COCO/Flickr per-image rights and source URLs"
+    },
+    "OpenImages_manual_xclick": {
+      "classes": {"/m/01lynh": "stairs", "/m/02dgv": "door"},
+      "geometry": "Original official normalized bbox from Source=xclick, Confidence=1; manually clicked object extrema",
+      "coverage": "Retain a source image/class only if every original box for that exact class has Source=xclick, IsGroupOf=0, IsDepiction=0 and valid coordinates; other classes are unknown",
+      "excluded": ["activemil", "group-of", "depictions", "Waste container is not silently equated to trash_can", "Person hierarchy is not silently merged"],
+      "partitions": "Official train photographs remain train; official validation photographs remain val; no new shuffled holdout is invented",
+      "source_reference": "https://storage.googleapis.com/openimages/web/factsfigures_v7.html",
+      "annotation_format_reference": "https://storage.googleapis.com/openimages/web/download_v7.html",
+      "annotations_license": "CC BY4.0",
+      "image_license": "Use only images listed as CC BY2.0 in official metadata, retain author and original/landing URLs; publisher does not warrant individual image licenses",
+      "pending_cache_labels": "Old cache manifests locate downloaded public photographs only; their pending or converted labels are never read or promoted"
+    }
+  },
+  "isolation": "Quarantine cross-split exact/pixel/perceptual duplicates (pHash radius4), including protected LVIS281 and ADE463; retain source partition lineage",
+  "evaluation_limitations": [
+    "Only explicitly exhaustive image/classes contribute false positives and AP",
+    "Small source validation support, especially doors and stairs, must be reported",
+    "Previously trained REAL22 may have seen some cached public images; this validation is not claimed independent of all pretraining"
+  ]
+}

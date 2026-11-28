@@ -1,0 +1,11 @@
+{
+  "hypothesis": "S improved at768; evaluate whether larger L also recovers boundaries and small classes with a measured latency cost.",
+  "selection_split": "same fixed ADE580 validation",
+  "test_used": false,
+  "registered_before_L_higher_resolution_predictions": true,
+  "weights": "models/semantic_preparation/yolo26l-sem-ade20k.pt",
+  "weights_sha256": "65ecf5868462685379ef9ef4f1c484867980c3736cd299cf0665b2d25c49235d",
+  "input_sizes": [768, 896],
+  "maximum_cases": 2,
+  "android_integration": false
+}

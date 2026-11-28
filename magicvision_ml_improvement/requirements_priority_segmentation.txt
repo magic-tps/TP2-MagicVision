@@ -1,0 +1,12 @@
+# GPU environment used in the experiments; Python 3.11.
+# Install torch/torchvision from https://download.pytorch.org/whl/cu118 first.
+torch==2.7.1+cu118
+torchvision==0.22.1+cu118
+ultralytics==8.4.159
+transformers==4.57.1
+numpy==2.4.6
+Pillow==12.1.1
+PyYAML==6.0.3
+opencv-python==5.0.0.93
+pytest==9.0.2
+pycocotools==2.0.10

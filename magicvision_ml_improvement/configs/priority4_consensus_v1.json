@@ -1,0 +1,20 @@
+{
+  "kind": "priority_consensus",
+  "primary": {
+    "path": "C:\\Users\\User\\Desktop\\Tomas\\Tesis\\magicvision_ml_improvement\\models\\priority4_teachers\\segformer_b5_ade20k",
+    "sha256": "cab55ead2f3403bef707b989c40dcdb1f91f0713fbd54b8f478eddc9e16725ab"
+  },
+  "secondary": {
+    "path": "C:\\Users\\User\\Desktop\\Tomas\\Tesis\\magicvision_ml_improvement\\models\\semantic_preparation\\yolo26s-sem-ade20k.pt",
+    "sha256": "feb2bd47eed6f721a4588213c670ccdad69c0ba29b4b5f97892df222b18c6c3a"
+  },
+  "names": [
+    "background",
+    "person",
+    "trash_can",
+    "stairs",
+    "door"
+  ],
+  "agreement": "Labels must match; minimum calibrated confidence; disagreement -> unknown255 after policy",
+  "phone_model": false
+}

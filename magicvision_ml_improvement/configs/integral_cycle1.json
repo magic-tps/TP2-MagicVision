@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "selection_split": "fixed ADE validation 580 only",
+  "test_opening_allowed": false,
+  "hypotheses": [
+    "Decode150 channels spatially before class folding to match native validation semantics.",
+    "Higher input resolution can improve small objects and boundaries, with measured latency cost.",
+    "Official M/L ADE checkpoints may improve accuracy enough to justify their additional cost.",
+    "Set AdamW bias warmup from0 rather than0.1 to avoid 10000x nominal learning-rate shocks.",
+    "Replay original ADE scenes omitted by priority selection to reduce context forgetting."
+  ],
+  "acceptance": {
+    "raw_priority4_miou_must_not_regress_against_same_decoder": true,
+    "native_ade150_miou_must_not_regress": true,
+    "priority_class_iou_maximum_absolute_regression": 0.02,
+    "calibrated_trash_precision_target": 0.90,
+    "calibrated_trash_recall_retention_minimum": 0.98,
+    "calibrated_trash_fp_pixels_must_not_increase": true,
+    "phone_deployment_requires_runtime_and_temporal_checks": true
+  },
+  "experiments": [
+    {"name":"s_native640_retry","weights":"models/semantic_preparation/yolo26s-sem-ade20k.pt","imgsz":640},
+    {"name":"failed_s_native640","weights":"training/semantic_runs/verified_ade150_s_v3/fit/weights/best.pt","imgsz":640},
+    {"name":"s_native768","weights":"models/semantic_preparation/yolo26s-sem-ade20k.pt","imgsz":768},
+    {"name":"m_native640","weights":"models/semantic_preparation/yolo26m-sem-ade20k.pt","imgsz":640},
+    {"name":"l_native640","weights":"models/semantic_preparation/yolo26l-sem-ade20k.pt","imgsz":640}
+  ]
+}

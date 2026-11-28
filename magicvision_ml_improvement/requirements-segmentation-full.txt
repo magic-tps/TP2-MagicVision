@@ -1,0 +1,3 @@
+# Adds lossless COCO instance-mask export to the existing semantic environment.
+-r requirements-semantic.txt
+pycocotools==2.0.11

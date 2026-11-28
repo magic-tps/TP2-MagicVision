@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "model_name": "YOLO26m",
+  "runtime": "onnxruntime",
+  "runtime_version": "1.23.2",
+  "execution_provider": "CPUExecutionProvider",
+  "source_checkpoint": "training\\runs\\priority4_detector100_20261121T060053Z_da6d56b2\\fit\\weights\\best.pt",
+  "source_sha256": "f09f8e4d007ef563d04fa05b7f5d671e85c9064c59e18bccaa0953628f2291d7",
+  "onnx_sha256": "a59ee399f3acdc6b69ce9b02d990d93b2071b65ae26a4b7ef69f70980d666c35",
+  "onnx_size_bytes": 81695702,
+  "checkpoint_ultralytics": "8.4.56",
+  "export_ultralytics": "8.4.56",
+  "export_torch": "2.7.1+cu118",
+  "opset": 17,
+  "precision": "FP32",
+  "num_classes": 4,
+  "labels": [
+    "person",
+    "trash_can",
+    "stairs",
+    "door"
+  ],
+  "taxonomy": "magicvision-priority4-detector-v1",
+  "validation_dataset": "priority4 original-human detection / manifest d4ea039750984cfbac8047f71db36f336770794416f94417f68a99cc618302ad",
+  "validation_split": "val",
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "channels": "RGB",
+    "scale": 0.00392156862745098
+  },
+  "preprocess": {
+    "letterbox": true,
+    "auto": false,
+    "scale_up": true,
+    "padding_value": 114,
+    "interpolation": "bilinear",
+    "exif": "baked_by_flutter"
+  },
+  "output": {
+    "name": "output0",
+    "shape": [
+      1,
+      300,
+      6
+    ],
+    "dtype": "float32",
+    "format": "xyxy_conf_class",
+    "coordinate_space": "letterboxed_pixels",
+    "end2end": true,
+    "nms_in_graph": false,
+    "requires_nms": false
+  },
+  "confidence_threshold": 0.3,
+  "iou_threshold": 0.65,
+  "max_detections": 100,
+  "canonical_taxonomy": "magicvision-campus22-v1",
+  "model_to_canonical_class_ids": [
+    0,
+    10,
+    5,
+    13
+  ]
+}

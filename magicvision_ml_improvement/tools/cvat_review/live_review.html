@@ -1,0 +1,208 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MagicVision · Revisión en vivo</title>
+<style>
+:root{font-family:Inter,Segoe UI,system-ui,sans-serif;color:#182738;background:#f2f5f9}*{box-sizing:border-box}body{margin:0}header{background:#132c45;color:white;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:24px;margin:0 0 5px}.sub{font-size:14px;color:#c3d6e8}button,input,select{font:inherit}button{border:1px solid #c7d5e2;background:white;color:#183b5c;padding:10px 15px;border-radius:8px;cursor:pointer}button.primary{background:#167b70;border-color:#167b70;color:white}button:disabled{opacity:.5;cursor:wait}button:hover{filter:brightness(.95)}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px 24px}.metric{background:white;border:1px solid #dce4ed;padding:16px;border-radius:10px}.metric b{display:block;font-size:28px;margin-top:5px}.metric span{font-size:13px;color:#556b80}.progress{padding:0 24px 14px}.progress progress{width:100%;height:15px;accent-color:#158378}.status{display:flex;justify-content:space-between;gap:15px;font-size:14px;margin:8px 0}.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;padding:0 24px 24px}.sidebar,.viewer,.activity{background:white;border:1px solid #dce4ed;border-radius:10px}.sidebar{padding:14px;height:calc(100vh - 275px);min-height:480px;overflow:auto}.sidebar input,.sidebar select{width:100%;padding:10px;border:1px solid #c7d5e2;border-radius:7px;margin-bottom:9px}.item{border:1px solid #dce4ed;border-radius:8px;padding:10px;margin:9px 0;cursor:pointer}.item.selected{border-color:#167b70;background:#effaf7}.item small{display:block;color:#687f93;margin-top:4px}.item .name{font-size:13px;overflow-wrap:anywhere}.tag{display:inline-block;font-size:11px;background:#edf2f7;color:#526b81;border-radius:4px;padding:3px 5px;margin-top:5px}.tag.warn{background:#fff2d9;color:#8a5b00}.main{min-width:0}.viewer{padding:18px}.viewer h2{font-size:18px;overflow-wrap:anywhere;margin:0 0 8px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar select{padding:9px;border:1px solid #c7d5e2;border-radius:7px}.images{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:#e8eef4;border-radius:8px;padding:8px}.panel strong{font-size:13px;display:block;padding:4px 4px 9px}.panel img{width:100%;height:390px;object-fit:contain;display:block;background:#1d2833}.help{font-size:13px;color:#61778b;line-height:1.5}.notice{border-left:4px solid #d89c27;background:#fff8e9;padding:10px 12px;margin:12px 0;font-size:14px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:12px}.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:4px;vertical-align:middle}.activity{padding:16px;margin-top:16px}.activity h3{font-size:16px;margin:0 0 10px}.event{font-size:13px;padding:9px 0;border-bottom:1px solid #edf1f5}.event time{color:#70879b;margin-right:10px}.toast{position:fixed;bottom:22px;right:24px;max-width:500px;background:#153b51;color:white;padding:15px 20px;border-radius:10px;display:none;z-index:10}.footer-controls{display:flex;justify-content:space-between}.state-pill{border:1px solid #547088;border-radius:20px;padding:6px 12px;font-size:13px}@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:240px minmax(0,1fr)}.images{grid-template-columns:1fr}.panel img{height:340px}}@media(max-width:700px){header{display:block}.metrics{grid-template-columns:repeat(2,1fr)}.layout{display:block;padding:0 12px}.sidebar{height:280px;min-height:0;margin-bottom:12px}.images{grid-template-columns:1fr}.panel img{height:310px}.status{display:block}}
+</style></head><body>
+<header><div><h1>Revisión de máscaras · MagicVision</h1><div class="sub">Toda la data, avance en vivo y edición de superficies y objetos</div></div><div class="state-pill" id="connection">Conectando…</div></header>
+<section class="metrics"><div class="metric"><span>Imágenes cargadas</span><b>24 226</b></div><div class="metric"><span>Comprobadas automáticamente</span><b id="processed">0</b></div><div class="metric"><span>Máscaras modificadas</span><b id="modified">0</b></div><div class="metric"><span>Alertas del barrido</span><b id="alerts">0</b></div><div class="metric"><span>Revisión humana de ambos modos</span><b id="reviewed">0</b></div></section>
+<section class="notice" style="margin:0 24px 16px" aria-live="polite"><strong id="qualityState">Preparación para entrenamiento: auditando</strong><div class="help" id="qualityDetails">Comprobando el informe de calidad. Las máscaras automáticas conservan su estado de borrador.</div><ul id="qualityBlockers" style="margin-bottom:4px"></ul><div class="help" id="qualityDate"></div></section>
+<section class="progress"><progress id="bar" value="0" max="24226"></progress><div class="status"><span id="stage">Preparando comprobación…</span><span id="applied"></span><span><button id="resume">Iniciar / reanudar</button> <button id="pause">Pausar</button></span></div></section>
+<div class="layout"><aside class="sidebar"><input id="search" placeholder="Buscar identificador o clase en inglés…" aria-label="Buscar imagen"><select id="split" aria-label="Partición"><option value="">Todas las particiones</option><option value="train">Entrenamiento</option><option value="val">Validación</option><option value="test">Prueba</option></select><select id="statusFilter" aria-label="Estado de revisión"><option value="all">Todas · por prioridad</option><option value="alerts">Con alertas</option><option value="modified">Corrección automática</option><option value="pending">Pendientes de validar</option></select><label class="help"><input type="checkbox" id="follow" style="width:auto"> Seguir el avance automático</label><div class="help" id="listCount" aria-live="polite"></div><div id="list"></div><div class="footer-controls"><button id="prev">← Lista anterior</button><button id="next">Lista siguiente →</button></div></aside>
+<main class="main"><section class="viewer"><h2 id="title">Cargando imagen…</h2><div class="help" id="details"></div><div class="toolbar"><select id="kind" aria-label="Tipo de anotación"><option value="semantic">Superficies · 11 clases</option><option value="instances">Objetos · 22 clases</option></select><label class="help">Color <input id="alpha" type="range" min="15" max="75" value="50"></label><button class="primary" id="edit">Editar esta imagen en CVAT ↗</button><button id="snapshot">Guardar copia local</button><button id="refresh">Actualizar máscara</button></div>
+<div class="notice"><b>Superficies</b> conserva la clase agrupada <b>Vehículo</b>. <b>Objetos</b> abre otras anotaciones, con una máscara por objeto y sus 22 clases. Cambiar de modo muestra un conjunto distinto de máscaras de la misma imagen; las correcciones se guardan por separado. En CVAT, <b>Labels</b> muestra las clases disponibles y <b>Objects</b> las instancias ya anotadas.</div>
+<div class="help">Al abrir el editor, esta imagen queda protegida frente a cambios automáticos. El editor se abre en otra pestaña. Vuelve aquí después de guardar en CVAT.</div>
+<div class="notice" id="contractNotice" hidden>Esta versión del servidor no permite registrar revisiones con el contrato actual. <a href="http://localhost:8767/">Abre el panel actualizado</a> para revisar o aprobar máscaras. La edición en CVAT sigue disponible.</div>
+<details class="help" style="margin:12px 0"><summary>Cómo corregir una máscara antes del entrenamiento</summary><ol><li>Elige <b>Superficies</b> u <b>Objetos</b> y pulsa <b>Editar esta imagen en CVAT</b>.</li><li>Comprueba la etiqueta y ajusta el contorno al borde visible. Para superficies, separa piso, vereda, pista, rampas y escaleras. Para objetos, conserva una máscara por objeto.</li><li>Incluye solo píxeles visibles. Deja sin etiquetar las zonas que no puedas identificar con certeza y comprueba que no falten objetos.</li><li>Guarda en CVAT con <b>Save</b> y vuelve a este panel. Pulsa <b>Actualizar máscara</b> para comprobar el resultado. <b>Guardar copia local</b> conserva una versión de ambos modos.</li><li>Solo después de comprobar todas las clases, confirma tu revisión del modo seleccionado. Revisa el otro modo por separado.</li></ol><p>Una comprobación automática no valida el contenido visual. Guardar una copia tampoco aprueba la imagen para entrenar.</p></details>
+<div class="help" id="maskState" role="status" aria-live="polite">Cargando máscara…</div>
+<div class="images"><div class="panel"><strong>Fotografía original</strong><img id="original" alt="Fotografía original"></div><div class="panel"><strong>Máscara actual guardada en CVAT</strong><img id="overlay" alt="Máscara actual sobre la fotografía"></div></div><div class="help" id="legendTitle" style="margin-top:16px;font-weight:600"></div><div class="legend" id="legend"></div><div class="notice" id="notice">La comprobación automática revisa geometría y conflictos entre etiquetas. Las máscaras todavía requieren comprobar su contenido visual.</div>
+<div class="toolbar"><label class="help"><input type="checkbox" id="confirmed"> Revisé todas las clases del modo seleccionado</label><button id="mark">Registrar mi revisión</button><button class="primary" id="approve">Aprobar esta máscara para entrenamiento</button></div><div class="help">Registrar una revisión conserva el estado revisado. Aprobar para entrenamiento es una decisión adicional sobre el contenido de esta máscara y requiere confirmación. La aprobación de la taxonomía se registra por separado.</div></section>
+<section class="activity"><h3>Actividad en tiempo real</h3><div id="events"><div class="help">Los cambios del proceso y del editor aparecerán aquí.</div></div></section></main></div><div class="toast" id="toast"></div>
+<script>
+const cfg=__CONFIG__;
+const $=id=>document.getElementById(id),format=n=>(n||0).toLocaleString('es-PE');
+const labels={indoor_floor:'Piso interior',sidewalk:'Vereda',road:'Pista',stairs:'Escaleras',ramp:'Rampa',wall:'Pared',vegetation:'Vegetación',person:'Persona',vehicle:'Vehículo',door:'Puerta',other_background:'Otro fondo definido',car:'Auto',motorcycle:'Motocicleta',bus:'Bus',bicycle:'Bicicleta',pothole:'Bache',pole:'Poste',traffic_sign:'Señal de tránsito',obstacle:'Obstáculo',trash_can:'Tacho de basura',curb_step:'Borde o desnivel',glass_door:'Puerta de vidrio',chair:'Silla',table_desk:'Mesa o escritorio',backpack:'Mochila',construction_barrier:'Barrera de obra',handrail:'Pasamanos',cone:'Cono',fire_extinguisher:'Extintor'};
+const flags={instance_outside_prompt:'Parte de una máscara sale de su caja de referencia',low_mask_quality:'Máscara con baja confianza del modelo',low_sam_quality_score:'Baja confianza de SAM',non_photo_candidate:'Posible dibujo o imagen que no es una fotografía',assistant_non_photo_candidate:'Posible imagen no fotográfica detectada durante la revisión',vehicle_without_box_reference:'Vehículo extenso sin caja de referencia',surface_conflict_retained_as_unknown:'Conflicto de superficies conservado como desconocido',processing_error:'Error de procesamiento: comprobar este archivo',assistant_partial_correction_requires_review:'Corrección parcial del asistente pendiente de revisión',over_70_percent_unknown:'Más del 70 % de los píxeles son desconocidos',very_small_objects:'Objetos muy pequeños: comprobar sus contornos',single_class_full_image_check:'Una clase ocupa casi toda la imagen: comprobar',all_ignore_no_supervision:'Imagen completamente desconocida: no aporta supervisión',verify_orientation:'Comprobar orientación de la imagen y las máscaras'};
+const label=name=>labels[name]||name.replaceAll('_',' '),splitLabel=name=>({train:'Entrenamiento',val:'Validación',test:'Prueba'}[name]||name);
+const navigationKey='magicvision.review.navigation.v1',pageParams=new URLSearchParams(window.location.search);
+let savedNavigation={};
+try{savedNavigation=JSON.parse(localStorage.getItem(navigationKey)||'{}')||{};}catch{}
+const requestedImage=pageParams.get('image')||savedNavigation.image;
+const initialImage=/^[a-f0-9]{64}$/.test(requestedImage||'')?requestedImage:cfg.initial;
+const initialKind=pageParams.get('kind')||savedNavigation.kind;
+if(initialKind==='semantic'||initialKind==='instances')$('kind').value=initialKind;
+let current=initialImage,offset=0,info=null,lastFollow=0,lastEvent=0,selectionVersion=0,selectionRequest=null,maskRequest=null,maskObjectUrl=null,displayedMask=null,listRequest=null,listVersion=0,actionBusy=false,selectionBusy=false,toastTimer;
+function rememberSelection(){
+  const image=current,kind=$('kind').value;
+  try{localStorage.setItem(navigationKey,JSON.stringify({image,kind}));}catch{}
+  try{const url=new URL(window.location.href);url.searchParams.set('image',image);url.searchParams.set('kind',kind);window.history.replaceState(null,'',url);}catch{}
+}
+async function api(path,body,signal){
+  const response=await fetch(path,{...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':cfg.token},body:JSON.stringify(body)}),signal});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||'No se pudo completar la acción');
+  return data;
+}
+function report(error){if(error.name!=='AbortError')toast(error.message);}
+function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').style.display='block';toastTimer=setTimeout(()=>$('toast').style.display='none',6500);}
+function updateControls(){
+  for(const id of ['edit','snapshot','mark','approve','kind','confirmed'])$(id).disabled=actionBusy||selectionBusy||!info||info.sha!==current;
+  const maskVisible=displayedMask?.stem===current&&displayedMask?.kind===$('kind').value;
+  const validContract=info?.review_contract_version===2;
+  $('confirmed').disabled=$('confirmed').disabled||!maskVisible||!validContract;
+  $('mark').disabled=$('mark').disabled||!maskVisible||!validContract||!$('confirmed').checked;
+  $('approve').disabled=$('approve').disabled||!maskVisible||!validContract||!$('confirmed').checked;
+  for(const id of ['follow','search','split','statusFilter','prev','next'])$(id).disabled=actionBusy;
+}
+function imageUrl(stem,type,kind=$('kind').value,alpha=$('alpha').value/100){return '/api/image/'+stem+'/'+type+'?kind='+kind+'&alpha='+alpha+'&v='+Date.now();}
+function maskKey(){return current+'|'+$('kind').value+'|'+$('alpha').value;}
+async function refreshMask(){
+  if(!info||info.sha!==current||selectionBusy)return;
+  const stem=current,kind=$('kind').value,alpha=$('alpha').value/100,key=maskKey();
+  if(maskRequest?.key===key&&!maskRequest.controller.signal.aborted)return;
+  maskRequest?.controller.abort();
+  const job={key,controller:new AbortController()};maskRequest=job;
+  const timeout=setTimeout(()=>{job.timedOut=true;job.controller.abort();},30000);
+  $('maskState').textContent='Actualizando máscara de '+(kind==='semantic'?'superficies':'objetos')+'…';
+  try{
+    const response=await fetch(imageUrl(stem,'overlay',kind,alpha),{signal:job.controller.signal});
+    if(!response.ok){let data;try{data=await response.json();}catch{}throw Error(data?.error||'No se pudo cargar la máscara');}
+    const blob=await response.blob();
+    if(maskRequest!==job||key!==maskKey()||info.sha!==stem)return;
+    const url=URL.createObjectURL(blob),old=maskObjectUrl;maskObjectUrl=url;$('overlay').src=url;displayedMask={stem,kind};updateControls();
+    if(old)URL.revokeObjectURL(old);
+    $('maskState').textContent='Máscara guardada en CVAT · actualizada '+new Date().toLocaleTimeString('es-PE',{timeZone:'America/Lima'});
+  }catch(error){if(maskRequest===job&&(error.name!=='AbortError'||job.timedOut))$('maskState').textContent=job.timedOut?'La máscara tardó demasiado en responder. Pulsa Actualizar máscara para reintentar.':'No se actualizó la máscara: '+error.message;}
+  finally{clearTimeout(timeout);if(maskRequest===job)maskRequest=null;}
+}
+function renderLegend(){
+  $('legend').replaceChildren();
+  const catalog=info?.classes_by_kind?.[$('kind').value]||[];
+  $('legendTitle').textContent='Todas las clases disponibles para '+($('kind').value==='instances'?'objetos':'superficies')+' ('+catalog.length+'). Puedes a?adir las que falten en CVAT.';
+  for(const c of catalog){
+    const s=document.createElement('span'),i=document.createElement('i');s.title=c.name;i.style.background='rgb('+c.color.join(',')+')';s.append(i,document.createTextNode(label(c.name)));$('legend').append(s);
+  }
+}
+function renderNotice(){
+  const notes=[];
+  if(info.protected)notes.push('Imagen protegida para edición: el barrido automático conservará los cambios.');
+  const warnings=info.result?.flags||[];
+  if(warnings.length)notes.push('Comprobar: '+warnings.map(f=>flags[f]||label(f)).join('; ')+'.');
+  notes.push('Borrador pendiente de validación visual. La comprobación automática no confirma que todas las clases sean correctas.');
+  $('notice').textContent=notes.join(' ');
+}
+async function select(stem,manual=false){
+  if(actionBusy)return;
+  if(manual)$('follow').checked=false;
+  const version=++selectionVersion;
+  selectionRequest?.abort();selectionRequest=new AbortController();maskRequest?.controller.abort();
+  current=stem;info=null;displayedMask=null;selectionBusy=true;$('confirmed').checked=false;updateControls();
+  $('title').textContent='Cargando imagen…';$('details').textContent='';$('original').removeAttribute('src');$('overlay').removeAttribute('src');$('legend').replaceChildren();$('maskState').textContent='Cargando máscara…';
+  document.querySelectorAll('.item').forEach(x=>x.classList.toggle('selected',x.dataset.sha===stem));
+  try{
+    const data=await api('/api/image/'+stem+'/info',undefined,selectionRequest.signal);
+    if(version!==selectionVersion||current!==stem)return;
+    info=data;rememberSelection();$('title').textContent=data.id;$('details').textContent=splitLabel(data.split)+' · '+data.width+' × '+data.height+' · '+data.classes.map(label).join(', ');
+    $('contractNotice').hidden=data.review_contract_version===2;
+    $('original').src=imageUrl(stem,'original');renderNotice();renderLegend();
+  }catch(error){
+    if(version===selectionVersion&&error.name!=='AbortError'){$('title').textContent='No se pudo cargar esta imagen';$('maskState').textContent='Selecciona la imagen de nuevo para reintentar.';}
+    throw error;
+  }finally{
+    if(version===selectionVersion){selectionBusy=false;updateControls();if(info)refreshMask();}
+  }
+}
+async function loadList(){
+  const version=++listVersion;
+  listRequest?.abort();listRequest=new AbortController();
+  const data=await api('/api/items?sort=priority&status='+($('statusFilter').value||'all')+'&offset='+offset+'&q='+encodeURIComponent($('search').value)+'&split='+$('split').value,undefined,listRequest.signal);
+  if(version!==listVersion)return;
+  $('list').replaceChildren();$('listCount').textContent=data.total?'Imágenes '+format(offset+1)+'–'+format(offset+data.items.length)+' de '+format(data.total):'No hay imágenes para esta búsqueda.';
+  $('prev').disabled=actionBusy||offset===0;$('next').disabled=actionBusy||offset+data.items.length>=data.total;
+  for(const r of data.items){
+    const box=document.createElement('button');box.type='button';box.style.width='100%';box.style.textAlign='left';box.className='item'+(r.sha===current?' selected':'');box.dataset.sha=r.sha;
+    const name=document.createElement('div');name.className='name';name.textContent=r.id;
+    const sub=document.createElement('small');sub.textContent=splitLabel(r.split)+' · '+r.classes.map(label).join(', ');
+    const warnings=r.quality_flags??r.result?.flags??[];
+    const tag=document.createElement('span');tag.className='tag'+(warnings.length?' warn':'');tag.title=warnings.map(f=>flags[f]||label(f)).join('; ');tag.textContent=r.protected?'Protegida para editar':r.result?.error?'Error: requiere corrección':warnings.length?format(warnings.length)+' alerta(s) de calidad':r.result?.changed_pixels?'Corrección automática pendiente de validar':r.result?'Comprobada automáticamente':'Pendiente del barrido';
+    box.append(name,sub,tag);box.onclick=()=>select(r.sha,true).catch(report);$('list').append(box);
+  }
+}
+function renderState(s){
+  $('processed').textContent=format(s.processed);$('modified').textContent=format(s.modified);$('alerts').textContent=format(s.alerts);$('reviewed').textContent=format(s.user_reviewed_images);$('bar').value=s.processed||0;
+  const names={idle:'Esperando inicio',running:'Barrido automático en curso',paused:'Barrido pausado',completed:'Barrido automático completado',completed_with_errors:'Barrido terminado con casos pendientes',failed:'Proceso detenido por un error'};
+  $('stage').textContent=(names[s.state]||s.state||'Preparando')+' · '+format(s.processed)+' / '+format(cfg.total);$('applied').textContent=format(s.applied_to_cvat)+' imágenes actualizadas en el editor';
+  if(!actionBusy&&!selectionBusy&&$('follow').checked&&s.current_sha&&s.current_sha!==current&&Date.now()-lastFollow>5500){lastFollow=Date.now();select(s.current_sha).catch(report);}
+}
+function showEvents(events){
+  for(const e of events){
+    if(e.id<=lastEvent)continue;lastEvent=e.id;
+    const line=document.createElement('div');line.className='event';const t=document.createElement('time');t.textContent=new Date(e.at).toLocaleTimeString('es-PE',{timeZone:'America/Lima'});line.append(t,document.createTextNode(e.message));$('events').prepend(line);
+  }
+  while($('events').children.length>12)$('events').lastChild.remove();
+}
+const events=new EventSource('/api/events');
+events.onopen=()=>$('connection').textContent='Conectado · en vivo';events.onerror=()=>$('connection').textContent='Reconectando…';
+events.onmessage=e=>{try{const data=JSON.parse(e.data);renderState(data.state);showEvents(data.events);}catch(error){report(error);}};
+function beginAction(){
+  if(actionBusy||selectionBusy||!info||info.sha!==current)throw Error('Espera a que termine de cargar la imagen seleccionada.');
+  $('follow').checked=false;actionBusy=true;updateControls();
+  return {stem:current,kind:$('kind').value};
+}
+function endAction(){actionBusy=false;updateControls();loadList().catch(report);}
+function ensureReviewContract(){if(info?.review_contract_version!==2)throw Error('Abre http://localhost:8767 para registrar revisiones o aprobar máscaras con la versión actual.');}
+$('edit').onclick=async()=>{
+  let tab,started=false;
+  try{
+    const {stem,kind}=beginAction();started=true;tab=window.open('about:blank','_blank');
+    if(!tab)throw Error('Permite abrir la pestaña del editor en el navegador.');
+    const result=await api('/api/image/'+stem+'/protect',{});tab.location=result.locations[kind].url;
+    if(info?.sha===stem){info.protected=true;renderNotice();}toast('Imagen protegida. Guarda tus cambios en CVAT y vuelve aquí para comprobarlos.');
+  }catch(error){tab?.close();report(error);}finally{if(started)endAction();}
+};
+$('snapshot').onclick=async()=>{
+  let started=false;
+  try{const {stem}=beginAction();started=true;const result=await api('/api/image/'+stem+'/snapshot',{});if(info?.sha===stem){info.protected=true;renderNotice();}toast('Copia local guardada de superficies y objetos: '+result.path);}
+  catch(error){report(error);}finally{if(started)endAction();}
+};
+$('mark').onclick=async()=>{
+  let started=false;
+  try{
+    ensureReviewContract();
+    if(!$('confirmed').checked)throw Error('Confirma que revisaste todas las clases de este modo.');
+    const {stem,kind}=beginAction();started=true;await api('/api/image/'+stem+'/review',{kind,confirmed:true});
+    if(info?.sha===stem){info.protected=true;renderNotice();}$('confirmed').checked=false;toast('Tu revisión quedó registrada para '+(kind==='semantic'?'superficies':'objetos')+'. El otro modo se revisa por separado.');
+  }catch(error){report(error);}finally{if(started)endAction();}
+};
+$('approve').onclick=async()=>{
+  let started=false;
+  try{
+    ensureReviewContract();
+    if(!$('confirmed').checked)throw Error('Confirma que revisaste todas las clases de este modo.');
+    const {stem,kind}=beginAction();started=true;
+    const mode=kind==='semantic'?'superficies':'objetos';
+    const question='Vas a aprobar la máscara de '+mode+' de esta imagen:\n'+info.id+'\n\nConfirma que comprobaste las etiquetas, los contornos y los elementos que faltan; que las zonas inciertas quedan sin etiquetar; y que guardaste todas las correcciones en CVAT.\n\nEsta aprobación se registra como tu decisión para usar esta máscara en el conjunto de '+splitLabel(info.split).toLowerCase()+'. La otra modalidad y la taxonomía conservan su propio estado.\n\n¿Aprobar esta máscara para entrenamiento?';
+    if(!window.confirm(question))return;
+    await api('/api/image/'+stem+'/review',{kind,confirmed:true,decision:'approved',approve_for_training:true});
+    if(info?.sha===stem){info.protected=true;renderNotice();}$('confirmed').checked=false;toast('Aprobación registrada para '+mode+' de esta imagen.');
+  }catch(error){report(error);}finally{if(started)endAction();}
+};
+for(const action of ['pause','resume'])$(action).onclick=async()=>{try{await api('/api/control/'+(action==='resume'?'start':'pause'),{});toast(action==='pause'?'Pausa solicitada. El lote en curso terminará primero.':'Barrido iniciado o reanudado.');}catch(error){report(error);}};
+$('refresh').onclick=refreshMask;$('confirmed').onchange=()=>{$('follow').checked=false;updateControls();};
+$('kind').onchange=()=>{$('follow').checked=false;rememberSelection();displayedMask=null;$('overlay').removeAttribute('src');renderLegend();refreshMask();$('confirmed').checked=false;updateControls();};$('alpha').onchange=refreshMask;
+let timer;$('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{offset=0;loadList().catch(report);},300);};for(const id of ['split','statusFilter'])$(id).onchange=()=>{offset=0;loadList().catch(report);};$('prev').onclick=()=>{offset=Math.max(0,offset-30);loadList().catch(report);};$('next').onclick=()=>{offset+=30;loadList().catch(report);};
+async function loadQuality(){
+  try{
+    const data=await api('/api/quality');
+    if(!data.available||!data.report)return;
+    const report=data.report;
+    $('qualityState').textContent='Preparación para entrenamiento: '+(report.ready_for_training?'lista según los controles registrados':'pendiente');
+    $('qualityDetails').textContent=format(report.processed_images)+' imágenes auditadas · '+format(report.images_with_flags)+' con alertas. La cobertura corresponde a máscaras candidatas y no garantiza etiquetas perfectas.';
+    $('qualityBlockers').replaceChildren();
+    const blockers=report.blockers||[];
+    for(const text of blockers.slice(0,3)){const item=document.createElement('li');item.textContent=text;$('qualityBlockers').append(item);}
+    if(blockers.length>3){const item=document.createElement('li');item.textContent='Otros '+format(blockers.length-3)+' motivos pendientes en el informe de calidad.';$('qualityBlockers').append(item);}
+    $('qualityDate').textContent=report.created_at?'Última auditoría: '+new Date(report.created_at).toLocaleString('es-PE',{timeZone:'America/Lima'})+'. El informe cambia cuando se ejecuta una nueva auditoría.':'';
+  }catch{}
+}
+setInterval(()=>{if(current&&document.visibilityState==='visible'&&!actionBusy)refreshMask();},4500);setInterval(()=>{if(document.visibilityState==='visible'&&!actionBusy)loadList().catch(report);},20000);
+select(current).catch(report);loadList().catch(report);loadQuality();setInterval(loadQuality,30000);
+</script></body></html>

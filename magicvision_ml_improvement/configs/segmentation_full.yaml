@@ -1,0 +1,26 @@
+schema_version: 1
+root: ..
+source_dataset: datasets/campus22_full_existing_v1
+dataset: datasets/magicvision_segmentation_full_v1
+reports: reports/segmentation_full
+taxonomy: configs/semantic_taxonomy_v1.yaml
+selection_manifest: manifests/full_manifest.jsonl
+audit_inventory: reports/semantic_preparation/image_inventory.jsonl
+seed: 20261113
+batch_images: 250
+minimum_free_gib: 15
+semantic:
+  checkpoint: models/semantic_preparation/yolo26n-sem.pt
+  imgsz: 1024
+  device: '0'
+  mapping: cityscapes_train_names
+sam:
+  checkpoint: models/semantic_preparation/sam_b.pt
+  imgsz: 1024
+  device: '0'
+  precision: mixed_fp16
+fusion:
+  conflict_policy: ignore_and_review
+training_release:
+  require_all_validation: true
+  require_all_semantic_classes: true

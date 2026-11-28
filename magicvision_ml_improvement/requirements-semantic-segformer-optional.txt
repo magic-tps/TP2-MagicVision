@@ -1,0 +1,5 @@
+# Optional alternative only, in a separate virtualenv; not required by the default pipeline.
+-r requirements-semantic.txt
+transformers>=4.45,<6
+safetensors>=0.4
+# NVIDIA SegFormer license restricts use to research/evaluation. See model card and LICENSE.

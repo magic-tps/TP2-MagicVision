@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "pytorch_count": 1,
+  "onnx_count": 1,
+  "matches": [
+    {
+      "class_id": 13,
+      "iou": 0.9999998211860657,
+      "confidence_delta": 3.8743019104003906e-07,
+      "bbox_max_delta_px": 3.0517578125e-05
+    }
+  ],
+  "image": "../../magicvision_ml_improvement/datasets/campus22_full_existing_v1/images/test/a62f4f3a540039098572a8913ef2b95368716a1218c3406ac6c20e9a874ef2ab.jpg",
+  "image_sha256": "a62f4f3a540039098572a8913ef2b95368716a1218c3406ac6c20e9a874ef2ab",
+  "width": 1024,
+  "height": 768,
+  "onnx_pc_cpu_ms": 139.01699999405537,
+  "annotated_class_ids": [
+    3,
+    5
+  ],
+  "pytorch": [
+    [
+      294.0973815917969,
+      0.0,
+      430.4883728027344,
+      567.6326904296875,
+      0.30210065841674805,
+      13.0
+    ]
+  ],
+  "onnx": [
+    [
+      294.097412109375,
+      0.0,
+      430.4883728027344,
+      567.6326904296875,
+      0.302100270986557,
+      13.0
+    ]
+  ]
+}

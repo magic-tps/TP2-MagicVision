@@ -1,0 +1,81 @@
+FUENTES DE DATOS DE MAGICVISION
+Referencias en formato APA 7 | Aplicación Android 1.5.1
+
+MODELO 1 · ESENCIAL (4 CLASES)
+
+El detector YOLO26m partió de los pesos del detector de 22 clases y se ajustó para reconocer personas, tachos de basura, escaleras y puertas. Usó 4 553 imágenes de entrenamiento y 290 de validación, con cajas anotadas por personas.
+
+  LVIS v1 aportó 2 723 imágenes de entrenamiento y 257 de validación. Las fotografías proceden de COCO (COCO Consortium, 2017) y las cajas de LVIS (Gupta et al., 2020).
+  Open Images aportó 1 830 imágenes de entrenamiento y 33 de validación, con cajas de tipo «xclick» (Google, 2019, 2020).
+
+Para delinear esos mismos objetos píxel a píxel, el segmentador YOLO26x-Sem se ajustó con fotografías y máscaras originales de ADE20K, distribuidas en el archivo ADEChallengeData2016.zip (Zhou et al., 2016). Se usaron 20 119 imágenes para entrenamiento y 577 para validación interna.
+
+MODELO 2 · COMPLETO (22 CLASES)
+
+El detector YOLO26m se entrenó con Campus22, la recopilación del proyecto. El manifiesto final contiene 24 226 imágenes de 13 colecciones públicas. De ellas, 998 tienen revisión humana local y 23 228 conservan las anotaciones heredadas. La tabla muestra las particiones de MagicVision. Traffic_Cone aportó sus 46 imágenes exclusivamente a validación.
+
+Colección pública                          Entrenamiento   Validación   Prueba
+Open Images                                        8 611        2 221    1 050
+COCO 2017                                          2 157          609      320
+RDD2022                                            3 036            0        0
+ROADWork                                             525        1 104        6
+Pothole detection in challenging conditions          571          361      578
+Image dataset of accessibility barriers              513          156      155
+Street-level poles & towers                          131          291      157
+Road traffic (Roboflow 100)                          359          101       48
+Trans10K-v2 (puertas de vidrio)                      300          100      100
+Smart-bin-detect (subconjunto legacy)                128          242        0
+FireNet                                              223            0        0
+Traffic_Cone (Junhan0518)                              0           46        0
+AutoExpert (imágenes de PandaSet)                     16            7        4
+TOTAL                                             16 570        5 238    2 418
+
+REFERENCIAS
+
+Arya, D., Maeda, H., Sekimoto, Y., Omata, H., Ghosh, S. K., Toshniwal, D., Sharma, M., Pham, V. V., Zhong, J., Al-Hammadi, M., Shami, M. B., Nguyen, D., Cheng, H., Zhang, J., Klein-Paste, A., Mork, H., Lindseth, F., Seto, T., Mraz, A., & Kashiyama, T. (2022). RDD2022: The multi-national road damage dataset released through CRDDC’2022 (versión 1) [Conjunto de datos]. Figshare. https://doi.org/10.6084/m9.figshare.21431547.v1
+
+AutoExpert. (2026). Auto-annotation with expert-crafted guidelines: A study through 3D LiDAR detection benchmark [Conjunto de datos]. Hugging Face. https://huggingface.co/datasets/autoexpert-cvpr2026-workshop/dataset-public/tree/51f8e92ce458e12e43938d7e308d749c1900740a
+
+Boehm, J., Panella, F., & Melatti, V. (2019). FireNet (versión 1) [Conjunto de datos]. University College London. https://doi.org/10.5522/04/9137798.v1
+
+Bučko, B., Lieskovská, E., Zábovská, K., & Zábovský, M. (2022). Pothole detection using computer vision in challenging conditions (versión 3) [Conjunto de datos]. Figshare. https://doi.org/10.6084/m9.figshare.21214400.v3
+
+COCO Consortium. (2017). Common objects in context (COCO 2017) [Conjunto de datos]. https://cocodataset.org/#download
+
+Google. (2019). Open Images (versión 5) [Conjunto de datos]. https://storage.googleapis.com/openimages/web/download_v5.html
+
+Google. (2020). Open Images (versión 6) [Conjunto de datos]. https://storage.googleapis.com/openimages/web/download_v6.html
+
+Gupta, A., Dollár, P., & Girshick, R. (2020). LVIS: A dataset for large vocabulary instance segmentation (versión 1.0) [Conjunto de datos]. https://www.lvisdataset.org/
+
+ILIMLab Admin, Ghosh, A., Tamburo, R., Narasimhan, S., Zheng, S., Alvarez Padilla, J., Cardei, M., Dunn, N., & Zhu, H. (2024). ROADWork data (versión 2) [Conjunto de datos]. Carnegie Mellon University. https://doi.org/10.1184/R1/26093197.v2
+
+Roboflow 100. (2022). Road traffic (versión 1, release-640) [Conjunto de datos]. Roboflow Universe. https://universe.roboflow.com/roboflow-100/road-traffic/dataset/1
+
+Rudaev, A. (2026). Smart-bin-detect (subconjunto legacy) [Conjunto de datos]. Hugging Face. https://huggingface.co/datasets/arudaev/smart-bin-detect/tree/a3ff0d70b097d5bd4d8de3d850498d30b911d009
+
+Stolberg, J. (2022). Image dataset of accessibility barriers (versión 1) [Conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.6382090
+
+Su, C. E. (2026). Traffic_Cone [Conjunto de datos]. Hugging Face. https://huggingface.co/datasets/Junhan0518/Traffic_Cone/tree/a06fc558f85adb8d07b4c36d07660acf8ecfc9ee
+
+University of California, Berkeley, & Humanitarian OpenStreetMap Team. (2026). Street-level poles & towers [Conjunto de datos]. Hugging Face. https://huggingface.co/datasets/hotosm/streetlevel-poles/tree/0352f0b2b067439ca3467994cb9938a42310a09e
+
+Xie, E., Wang, W., Wang, W., Sun, P., Xu, H., Liang, D., & Luo, P. (2021). Trans10K-v2 [Conjunto de datos]. GitHub. https://github.com/xieenze/Trans2Seg
+
+Zhou, B., Zhao, H., Puig, X., Fidler, S., Barriuso, A., & Torralba, A. (2016). MIT Scene Parsing Benchmark: ADE20K (ADEChallengeData2016) [Conjunto de datos]. Massachusetts Institute of Technology. https://github.com/CSAILVision/sceneparsing
+
+NOTAS DE PROCEDENCIA
+
+Open Images. El proyecto leyó las cajas del archivo oficial de entrenamiento de V6 (oidv6-train-annotations-bbox.csv) y las del archivo oficial de validación de V5 (validation-annotations-bbox.csv). Estas denominaciones corresponden a las particiones de origen de Google.
+
+Road traffic. Roboflow 100 acredita la colección original a Muntaser Al Abdulla Aljouma. Las 508 imágenes del lote heredado road_traffic_filtered coinciden por nombre y SHA-256 con la distribución release-640. Las 1 510 imágenes del lote de baches de Bučko et al. coinciden por nombre y CRC32 con los archivos del depósito de Figshare.
+
+Trans10K-v2. El proyecto obtuvo las imágenes y máscaras de esta copia y convirtió las regiones de puertas de vidrio en cajas para Campus22. https://huggingface.co/datasets/rdyzakya/Trans10K-v2/tree/3445e93f1e507ea6c2dd36f06badfd5e818b699f
+
+Ambos modos comparten un módulo de profundidad que usa pesos preentrenados de Ultralytics. Los recuentos anteriores corresponden al entrenamiento y la evaluación local de detección y segmentación.
+
+Los recuentos proceden de los siguientes archivos de magicvision_ml_improvement/datasets/.
+  verified_detection4_v1/preparation.json
+  verified_priority4_sigmoid_v1/preparation.json
+  campus22_full_existing_v1/preparation_report.json
+  campus22_full_existing_v1/manifest.jsonl

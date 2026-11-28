@@ -1,0 +1,189 @@
+# MagicVision: informe de mejora de datos, detección e integración
+
+> Informe de la primera etapa. La recopilación posterior para las once clases y sus conteos están en [MAGICVISION_AMPLIACION_DATASET_V3.md](MAGICVISION_AMPLIACION_DATASET_V3.md).
+
+Fecha de trabajo: 20/09/2026, America/Lima. Evidencia local; algunos registros usan UTC del 21/09.
+
+Se implementó y probó el pipeline de datos, se descargaron **4311 registros nuevos**, se ejecutaron tres evaluaciones completas del checkpoint actual y se corrigieron pérdidas de información entre detección y descripción. **No se entrenó ni desplegó un detector nuevo de once clases**: faltan revisión completa de anotaciones y capturas del S25. El soporte de `trash_bin` está preparado y probado con contratos; los pesos operativos originales permanecen intactos.
+
+## 1. Diagnóstico del repositorio
+
+La app está en `01_app_magicvision_final/app_flutter_magicvision`. Hay backend FastAPI/Lambda y servidor compatible con SageMaker; no se verificó remotamente que sean la infraestructura de la APK instalada. No había teléfono en `adb devices` ni endpoint real identificado. `main.dart` instancia `UsbCameraSource`, mientras el usuario reporta cámara interna. Se conserva esa selección hasta identificar la versión real; no se atribuyen estas correcciones a la APK del teléfono.
+
+Se respaldaron 33 fuentes antes de los cambios en `magicvision_ml_improvement/original_sources`. Esta raíz no es un repositorio Git. El checkpoint anterior, dataset original y entrega AWS empaquetada se conservaron. Auditoría: [audit_initial.json](magicvision_ml_improvement/reports/audit_initial.json).
+
+## 2. Modelo anterior
+
+YOLO26m, Ultralytics 8.4.56, diez clases. Checkpoint de 44,033,689 bytes, SHA256 `704361e5746e23160b95976d342484d250a7931fabbbe798dd1d4e48d269367f`. Se volvió a verificar ese hash al generar este informe. El contenedor existente usa PyTorch 2.7.1+cu118/Python 3.11; el entorno local evaluado usa 2.11.0+cu128. No se trasladó el detector al teléfono ni se cambió automáticamente de arquitectura.
+
+El historial guardado tiene precision 0.68426, recall 0.55655, mAP50 0.58750 y mAP50–95 0.35306 en época 50, y termina en 75. Es evidencia histórica; no son métricas de la APK instalada ni «68 % de exactitud».
+
+## 3. Distribución original
+
+5.104 imágenes: 3.572 train, 1.020 val, 512 test. Una caja no equivale a una imagen.
+
+| Clase | Cajas train | Imágenes train | Cajas val | Cajas test |
+| --- | ---: | ---: | ---: | ---: |
+| person | 7471 | 1881 | 2114 | 1192 |
+| car | 1988 | 567 | 547 | 357 |
+| motorcycle | 371 | 182 | 100 | 72 |
+| bus | 275 | 193 | 71 | 32 |
+| bicycle | 272 | 133 | 76 | 31 |
+| stairs | 20 | 16 | 10 | 8 |
+| pothole | 2489 | 1056 | 773 | 346 |
+| pole | 39 | 24 | 14 | 7 |
+| traffic_sign | 896 | 307 | 266 | 160 |
+| obstacle | 400 | 243 | 59 | 53 |
+
+Solo dieciséis imágenes train contienen escaleras y no existe `trash_bin`. Es una limitación de diversidad que la resolución del S25 no puede corregir por sí sola.
+
+## 4. Fuentes y licencias
+
+Se verificaron en Open Images las categorías Person (`/m/01g317`), Stairs (`/m/01lynh`) y Waste container (`/m/0bjyj5`), además de Flowerpot para candidatos a negativos difíciles. El descargador exige metadatos de licencia individual CC-BY-2.0 y conserva autor, título, enlaces y hashes; anotaciones CC-BY-4.0. Open Images no garantiza la licencia de cada imagen: revisar procedencia antes de liberar. Fuentes: [descargas oficiales](https://storage.googleapis.com/openimages/web/download_v7.html) y [condiciones y atribución](https://storage.googleapis.com/openimages/web/factsfigures_v7.html).
+
+COCO ya participa en el dataset original; se conserva su descargador y se implementó conversión con mapeo explícito. No se descargó otro lote COCO al cubrir la meta de personas con Open Images. El proyecto público [Stair Escalator](https://universe.roboflow.com/stairsescalators/stair_escalator), que lista CC-BY-4.0, queda como fuente opcional pendiente de exportación autorizada y revisión de etiquetas. No se eludieron credenciales. No hay imágenes nuevas del campus ni del Samsung.
+
+## 5. Imágenes realmente incorporadas
+
+Registros descargados: openimages: 1611; openimages_train: 2200; openimages_negative_candidates: 500. Total: **4311**; SHA256 distintos: **4308**; coincidencias exactas con el dataset original: **0**. Después de excluir esas coincidencias quedan **4308 imágenes nuevas por SHA256**. Las imágenes parecidas pueden representar una misma escena: todavía deben revisarse los grupos visuales.
+
+| Categoría | Meta orientativa | Nuevas candidatas por SHA256 | Falta para recopilar la meta | Aprobadas para entrenamiento |
+| --- | ---: | ---: | ---: | ---: |
+| Personas | 1500 | 1727 | 0 | 0 |
+| Escaleras | 1200 | 1236 | 0 | 0 |
+| Tachos / Waste container pendiente de definición | 1000 | 1018 | 0 | 0 |
+| Candidatos a negativos con macetas | 500 | 500 | 0 | 0 |
+
+Las categorías se superponen; no se suman como imágenes independientes. Los 500 candidatos con macetas **no son negativos verificados**. «Incorporadas» significa descargadas e indexadas en la carpeta de mejora, no añadidas al entrenamiento operativo. La cuota de anotaciones revisadas sigue pendiente. Evidencia: [inventario](magicvision_ml_improvement/reports/dataset_inventory.json).
+
+## 6. Distribución resultante de la recopilación
+
+| ID | Clase | Cajas originales (train+val+test) | Cajas nuevas importadas | Imágenes nuevas, SHA único |
+| ---: | --- | ---: | ---: | ---: |
+| 0 | person | 10777 | 4442 | 1727 |
+| 1 | car | 2892 | 582 | 251 |
+| 2 | motorcycle | 543 | 22 | 18 |
+| 3 | bus | 378 | 16 | 13 |
+| 4 | bicycle | 379 | 99 | 56 |
+| 5 | stairs | 38 | 1513 | 1236 |
+| 6 | pothole | 3608 | 0 | 0 |
+| 7 | pole | 60 | 0 | 0 |
+| 8 | traffic_sign | 1322 | 11 | 2 |
+| 9 | obstacle | 512 | 0 | 0 |
+| 10 | trash_bin | 0 | 1799 | 1018 |
+
+Las cajas nuevas cuentan registros importados, incluso aquellos que pueden duplicar una imagen de otra fuente. Las columnas no describen un split final aprobado. `trash_bin` conserva ID 10; los IDs 0–9 permanecen iguales. [CSV completo](magicvision_ml_improvement/reports/dataset_distribution.csv).
+
+## 7. Calidad y cobertura de las anotaciones
+
+El control sobre 9415 registros encontró 0 errores de archivo/geometría, 0 registros con cajas repetidas, 0 conflictos de etiquetas sobre duplicados exactos y 200 grupos por coincidencia visual, exacta o sesión. Son controles automáticos, no certificación semántica.
+
+Se inspeccionó visualmente una muestra de ocho imágenes de escaleras/tachos, sin aprobarlas como ground truth; [observaciones](magicvision_ml_improvement/reports/source_sample_review.md). La [galería final](magicvision_ml_improvement/reports/quality_final/index.html) permite examinar cajas por categorías prioritarias, y `quality.json` contiene la cola completa. Se ejecutó preanotación real de dieciséis imágenes con el modelo anterior: cero aprobaciones automáticas, sin capacidad de preanotar `trash_bin`.
+
+**0 imágenes nuevas aprobadas**, cero negativos verificados. Las originales también requieren comprobar objetos de la clase nueva antes de entrenar con once categorías. La revisión exige cobertura de todas las clases, cajas consistentes, responsable, fecha y procedencia. Las categorías desconocidas nunca se convierten indiscriminadamente a `obstacle`.
+
+## 8. División sin contaminación
+
+Se implementó agrupación transitiva por sesión/recorrido, SHA256 y pHash con distancia ≤ 4, seguida de asignación orientativa 70/20/10 con balance de clases. Se respetan particiones históricas; los grupos que cruzan holdouts se rechazan hasta revisión. Se encontraron 124 grupos candidatos que cruzan particiones originales: requieren inspección; la similitud visual no prueba por sí sola que sean duplicados.
+
+La separación se ejecutó y produjo `training_ready: false` en `datasets/magicvision_v2/split_report.json`. No libera datos incompletos ni crea una división ficticia. La independencia por sesión de las fuentes públicas es desconocida; deduplicar no sustituye reservar recorridos diferentes del campus. El test original no se usó para elegir parámetros ni se ejecutó como evaluación final.
+
+## 9. Configuración de entrenamiento
+
+Preparados E1 (640), E2 (960) y E3 (refinamiento del ganador de validación). Hasta 100 épocas, paciencia 20, AdamW, semilla 42, batch 4 a 640 y 2 a 960, AMP y aumentos moderados. Geometría con actualización de cajas; sin inversión vertical. El módulo fotométrico adicional aplica brillo/contraste/desenfoque/JPEG solo a train y conserva grupos. Se probó en fixtures, no sobre datos reales sin revisar.
+
+Hardware detectado: NVIDIA GeForce RTX 2070 with Max-Q Design, 8.00 GiB VRAM, CUDA disponible. El chequeo de 960 exige 8 GiB nominales y aún requiere probar el batch real; no se promete que quepa todo entrenamiento. La transferencia ejecutada copió **756 tensores** e inicializó **12** incompatibles por tamaño al pasar a once clases. [Detalle de transferencia](magicvision_ml_improvement/reports/transfer_probe.json).
+
+El intento controlado de iniciar entrenamiento fue rechazado por el requisito de dataset revisado. No se ejecutaron épocas E1/E2/E3 ni se produjo un checkpoint nuevo. La causa no fue falta de GPU, sino anotaciones completas y verificadas insuficientes. El mínimo piloto de cincuenta escenas distintas de escaleras y tachos no es un objetivo de calidad ni permite contar aumentos como imágenes nuevas.
+
+## 10. Experimentos ejecutados
+
+Tres ejecuciones reales sobre las mismas 1.020 imágenes val y el mismo checkpoint; 3.060 inferencias de evaluación más calentamientos. Métricas de esta tabla a confianza 0.30:
+
+| Ejecución / 1.020 imágenes val | mAP50 | mAP50–95 | Recall persona | Recall escalera (n=10) | Latencia media / p95 ms | JPEG/archivo medio bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| E0_640 | 0.5800 | 0.3442 | 0.6064 | 0.5000 | 149.1 / 264.9 | 257637 |
+| E0_960 | 0.5423 | 0.3038 | 0.5998 | 0.4000 | 136.5 / 236.8 | 257637 |
+| E0_640_appjpeg | 0.5560 | 0.3347 | 0.5454 | 0.5000 | 84.5 / 167.1 | 52757 |
+
+`E0_960` usa los pesos anteriores con otro tamaño de inferencia; **no es E2 entrenado**. `E0_640_appjpeg` aproxima en PIL el escalado a 640/JPEG80; no utiliza capturas reales del teléfono. El original es la imagen del dataset tal como se guarda, no necesariamente un archivo original de cámara.
+
+Las predicciones se obtuvieron desde confianza 0.001, lo que permite comparar umbrales inferiores a 0.30 sin intentar recuperar cajas descartadas desde Flutter. Correspondencia por clase e IoU ≥ 0.50, una predicción por anotación, orden de confianza descendente; duplicados son FP. AP interpolada en 101 puntos e IoU 0.50:0.05:0.95. No se presenta como reproducción exacta del evaluador histórico. [Protocolo y métricas de validación de Ultralytics](https://docs.ultralytics.com/modes/val/).
+
+## 11. Comparación y selección de checkpoint
+
+No hay candidato entrenado para comparar contra E0. Aumentar inferencia a 960 con estos pesos no mejoró el recall de personas/escaleras ni el mAP global en esta validación. La reducción/JPEG aproximados disminuyeron recall de personas de 0.6064 a 0.5454: indicio medido de pérdida en procesamiento, pendiente de confirmar con los JPEG exactos del S25.
+
+El checkpoint anterior no tiene clase tacho. Ceros o ausencia de soporte en esa categoría no evalúan un detector de tachos; tampoco se equipara automáticamente `obstacle` con `trash_bin`. Se conserva el checkpoint original. Metas de ingeniería 95 % recall personas/escaleras y 90 % tachos no están demostradas. Diez cajas val de escaleras no bastan para generalizar al campus.
+
+## 12. Resolución y umbrales
+
+Se mantienen operativamente **640 / JPEG80 / confianza 0.30**, al no contar con una validación del campus que justifique una sustitución. El soporte técnico permite probar 960 y verticales mayores de forma coherente, después de verificar el servidor. Comparación medida:
+
+| Entrada / inferencia | Confianza | Recall personas | FP personas/imagen | Recall escaleras | FP escaleras/imagen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| E0_640 | 0.15 | 0.6840 | 0.6255 | 0.7000 | 0.0147 |
+| E0_640 | 0.20 | 0.6547 | 0.4647 | 0.7000 | 0.0118 |
+| E0_640 | 0.25 | 0.6254 | 0.3490 | 0.6000 | 0.0098 |
+| E0_640 | 0.30 | 0.6064 | 0.2686 | 0.5000 | 0.0088 |
+| E0_960 | 0.15 | 0.6821 | 0.7157 | 0.5000 | 0.0118 |
+| E0_960 | 0.20 | 0.6604 | 0.5363 | 0.5000 | 0.0088 |
+| E0_960 | 0.25 | 0.6315 | 0.4186 | 0.4000 | 0.0069 |
+| E0_960 | 0.30 | 0.5998 | 0.3324 | 0.4000 | 0.0069 |
+| E0_640_appjpeg | 0.15 | 0.6301 | 0.4843 | 0.6000 | 0.0167 |
+| E0_640_appjpeg | 0.20 | 0.5979 | 0.3559 | 0.6000 | 0.0108 |
+| E0_640_appjpeg | 0.25 | 0.5676 | 0.2765 | 0.5000 | 0.0088 |
+| E0_640_appjpeg | 0.30 | 0.5454 | 0.2137 | 0.5000 | 0.0088 |
+
+No se seleccionó el umbral que genera más cajas. [Comparación por las once categorías](magicvision_ml_improvement/reports/comparison.csv) y [lectura de resultados](magicvision_ml_improvement/reports/comparison.md). El parámetro IoU 0.65 se registra, pero YOLO26 tiene salida end-to-end sin NMS convencional; no se atribuye a ese valor una mejora no medida. Faltan escenas verificadas de multitudes y metadatos de subgrupos del campus.
+
+## 13. Latencia y falsas alarmas
+
+Los tiempos de la tabla son locales del predictor con GPU e incluyen su preprocesamiento. Hubo trabajo concurrente de CPU/disco: no usar las diferencias como benchmark aislado, ni afirmar que 960 es más rápido que 640 en AWS. Se registraron tamaño de modelo, memoria CUDA, RSS del proceso, media/p95 y bytes por imagen en cada `run.json`.
+
+La prueba local de integración completó 2 invocaciones reales y dejó 0 imágenes temporales. No mide transferencia AWS real ni costos productivos. La app registra tiempo HTTP, tiempo comunicado por servidor y total para medirlos en el teléfono. Los límites aceptables de FP/imagen, avisos molestos por recorrido y latencia total deben fijarse con sesiones reales; los valores de validación están disponibles sin inventar tolerancias ya aprobadas.
+
+## 14. Flutter, CERM, API y generador
+
+- Contrato de once IDs, correspondencia ID/nombre estricta, `model_version` SHA256 opcional para compatibilidad, dimensiones y cajas normalizadas validadas. El empaquetador rechaza pesos de diez clases con etiquetas de once.
+- Se eliminaron filtros adicionales 0.65/0.55 del resumen que omitían detecciones ya aceptadas por la API. Se representan hasta once tipos. Una detección no se convierte por ello en certeza ni en peligro inmediato.
+- CERM comunica objetos y su posición incluso en riesgo bajo. Sin detecciones informa incertidumbre; no afirma que el camino está libre. El aviso prioritario se elige por el objeto que activa el riesgo. `trash_bin` se interpreta espacialmente como obstáculo, con soporte nominal de voz; sin pesos entrenados todavía no habrá detecciones reales de esa clase.
+- Se anuncia presencia de escalera sin inferir subida/bajada a partir de la clase. Las reglas usan posiciones/proporciones de caja como heurísticas, no distancia física medida ni movimiento demostrado.
+- YOLO y VLM comparten el mismo JPEG procesado, ID, instante y resultado asociado. El límite existente de antigüedad de captura es 15 s, configurable con máximo 30 s; comienza al capturar. Se invalida al cambiar captura, desconectar o superar la antigüedad, y se vuelve a comprobar antes de entregar voz. Una generación lenta puede descartarse: medir en el S25 antes de ajustar ese límite.
+- Se registran detecciones, CERM, prompt, texto visual y mensaje final generado con el mismo ID; «generado» no acredita reproducción audible. El VLM real no se ejecutó en el teléfono en esta sesión.
+- Archivo de investigación optativo con consentimiento explícito, sesión/recorrido anónimos y límite de cien capturas. Conserva píxeles originales y JPEG enviado; elimina metadatos privados del original y EXIF del JPEG enviado, y guarda orientación por separado. Distingue dimensiones almacenadas de las orientadas. Una prueba detectó que el decodificador JPEG elimina la etiqueta de orientación al aplicarla; se corrigió leyendo EXIF antes de decodificar. Está desactivado por defecto.
+- API/servidor y configuración de captura admiten hasta 1280×1280, mantienen JPEG, máximo de 2 MiB y controles existentes. La app verifica que las dimensiones de respuesta coincidan con la captura enviada. Se verifica orientación EXIF y referencia geométrica. El valor por defecto de la app sigue en 640. No se cambió la fuente de cámara ni la inferencia en nube.
+
+Los cambios en fuentes respaldadas están identificados por hashes en [changed_files.json](magicvision_ml_improvement/reports/changed_files.json). También se añadieron archivo de capturas, pruebas, herramientas de datos/evaluación, y se extendieron empaquetado e integración local.
+
+## 15. Pruebas ejecutadas
+
+| Verificación | Resultado | Alcance |
+| --- | --- | --- |
+| Pipeline Python | 14 aprobadas | Geometría, conversión, duplicados, particiones, correspondencia, subgrupos y aumentos solo train |
+| Backend | 31 aprobadas | API sync/async, errores, límites, once IDs, dimensiones y EXIF |
+| Flutter | 63 aprobadas, 1 omitida en suite normal | Parsers, CERM, mensajes, geometría, capturas y sincronización; la integración requiere activación explícita |
+| `flutter analyze --no-pub` | Sin incidencias | Análisis estático de la app final |
+| Integración activada aparte | Aprobada | Checkpoint real en CUDA → servidor actual → HTTPS/FastAPI → Flutter → CERM |
+| Preanotación | 16 imágenes procesadas | Propuestas reales, pendientes de revisión |
+| Evaluación E0 | 3 × 1.020 imágenes | Pesos reales, resoluciones/compresión y cuatro umbrales |
+
+Evidencias en `reports/pipeline_tests.xml`, `backend_tests.xml`, `flutter_tests.log`, `flutter_analyze.log` e [integración final](magicvision_ml_improvement/reports/local_integration_final/summary.json). La integración usa transporte/almacenamiento AWS simulados y una imagen del dataset; no acredita AWS, cámara física, VLM real ni TTS audible. Los fixtures unitarios no son evidencia de precisión visual.
+
+## 16. Preparación de despliegue y rollback
+
+Se preparó localmente `magicvision_ml_improvement/models/baseline_704361e5_640.tar.gz`, SHA256 `c6c5a0d33f847dd3a34c5c56627a788295ad4d623c03be10d0fe930dc125d5f4`, con checkpoint anterior, diez etiquetas y configuración para conservar/recuperar el modelo. No hay artefacto nuevo validado de once clases.
+
+Antes de un despliegue autorizado: identificar endpoint e infraestructura reales; conservar referencia al artefacto, versiones de Lambda/contenedor/configuración; evaluar el candidato en un entorno aislado, contrato, autenticación, límites, latencia y costo con evidencia real. Actualizar y verificar validadores/servidor antes de aumentar imágenes desde Flutter. El empaquetador comprueba etiquetas contra pesos y no sobrescribe artefactos existentes.
+
+Rollback: restaurar las referencias/versiones de servicio anteriores y parámetros de imagen compatibles, además del checkpoint previo. Los 33 respaldos son fuentes de referencia para revertir esos archivos; conservar cualquier trabajo posterior antes de restaurar. El artefacto del modelo por sí solo no revierte un backend modificado. Procedimiento y comandos en [README](magicvision_ml_improvement/README.md). **No se modificó AWS productivo ni se publicó una APK.**
+
+## 17. Limitaciones y continuación necesaria
+
+1. Identificar APK, cámara, endpoint y hash de modelo que usa el Samsung. No se puede probar una mejora en ese teléfono sin capturas ni conexión.
+2. Revisar la cola de anotaciones, licencias/procedencia, duplicados y cobertura de once clases. Resolver los conflictos; confirmar que Waste container corresponde al alcance definido de tacho. Las cuotas descargadas no sustituyen esta revisión.
+3. Incorporar recorridos reales y reservar sesiones distintas para validación y prueba. Completar subgrupos verificados (personas cerca/lejos/ocultas, escaleras por perspectiva, tachos por tamaño, varios objetos). [Informe de subgrupos](magicvision_ml_improvement/reports/campus_subgroups.json) los marca pendientes; no inventa distancias.
+4. Liberar un dataset revisado; ejecutar E1/E2 y posteriormente E3 si la validación lo justifica. Comparar todas las clases, recall, FP/imagen, fallos por recorrido y latencia. No sustituir el modelo si hay degradaciones inaceptables.
+5. Validar el flujo completo en S25 y AWS de pruebas, incluyendo descripción y voz reales. Solo después preparar el reemplazo productivo para aprobación.
+
+Los documentos anteriores `MAGICVISION_DIAGNOSTICO_DETECCION.md` y `MAGICVISION_INPUTS_OUTPUTS_CAMPUS.md` describen la situación previa; sus ejemplos no deben tratarse como salidas actualizadas tras estas correcciones. Este informe distingue la implementación verificada de los resultados que siguen pendientes. La guía oficial de [pruebas del modelo](https://docs.ultralytics.com/guides/model-testing/) fundamenta evaluar escenas representativas antes de atribuir mejoras al uso real.

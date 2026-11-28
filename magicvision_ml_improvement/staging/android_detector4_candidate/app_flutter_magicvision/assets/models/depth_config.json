@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "model_name": "YOLO26m Depth",
+  "source_sha256": "c0ff310571f0f159436e95a2a4fa3f8c40e1fbf36fac66a211347bd189990165",
+  "onnx_sha256": "5f4b0db1f2770f57ed306f09c1f8f076098151239020be2692fc0045d139ebad",
+  "onnx_size_bytes": 88385057,
+  "runtime_version": "1.23.2",
+  "precision": "FP32",
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ]
+  },
+  "output": {
+    "name": "output0",
+    "shape": [
+      1,
+      1,
+      640,
+      640
+    ]
+  },
+  "distance_units": "uncalibrated",
+  "camera_calibration": null,
+  "pretrained_metric_scale": true,
+  "distance_estimation": "model_estimate",
+  "pretrained_calibration": {
+    "cal_a": 1.0,
+    "cal_b": 1.630859375
+  }
+}

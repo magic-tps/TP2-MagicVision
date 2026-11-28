@@ -1,0 +1,122 @@
+version: magicvision-semantic-v1-candidate
+status: candidate_pending_human_approval
+ignore_id: 255
+annotation_policy:
+  occlusion: Annotate visible pixels only; do not hallucinate hidden surfaces.
+  unknown: Unknown, ambiguous, unlabelled and conflicting pixels remain 255.
+  edges: Boundaries follow visible surfaces. Use nearest-neighbor for class-map resizing.
+  precedence: Manual corrections require a recorded human review; model disagreement becomes ignore.
+  transparency: Door leaf/frame only when identifiable; reflected/background regions require manual review.
+  background: other_background is a defined context class, never a catch-all for unknown pixels.
+  approval: Candidate taxonomy and every evaluation mask require human approval before release.
+classes:
+  - id: 0
+    name: indoor_floor
+    color: [150, 100, 180]
+    definition: Visible horizontal walking floor inside buildings.
+    examples: [corridor floor, classroom floor]
+    exclusions: [outdoor paving, stairs, ramp, carpet with uncertain floor extent]
+    cityscapes: []
+    ade20k_zero_based: [3]
+    annotation_need: ADE floor does not establish indoor context; manual context review required.
+  - id: 1
+    name: sidewalk
+    color: [244, 35, 232]
+    definition: Designated outdoor pedestrian sidewalk adjoining circulation areas.
+    examples: [urban sidewalk, campus pedestrian pavement]
+    exclusions: [road, indoor floor, unidentified ground, ramp, stairs]
+    cityscapes: [sidewalk]
+    ade20k_zero_based: [11]
+  - id: 2
+    name: road
+    color: [128, 64, 128]
+    definition: Visible carriageway intended for vehicle traffic.
+    examples: [street carriageway, campus vehicle lane]
+    exclusions: [sidewalk, unidentified paving, ramp]
+    cityscapes: [road]
+    ade20k_zero_based: [6]
+  - id: 3
+    name: stairs
+    color: [255, 140, 0]
+    definition: Visible treads and risers of a stair structure.
+    examples: [stair flight, isolated clearly identified stair step]
+    exclusions: [handrail, ramp, curb of uncertain geometry]
+    cityscapes: []
+    ade20k_zero_based: [53, 59]
+    annotation_need: ADE stairway extent can include context; refine boundaries manually.
+  - id: 4
+    name: ramp
+    color: [255, 215, 0]
+    definition: Clearly identifiable inclined circulation surface connecting levels.
+    examples: [accessible entrance ramp, curb ramp]
+    exclusions: [perspective slope alone, road slope, stairs, handrail]
+    cityscapes: []
+    ade20k_zero_based: []
+    annotation_need: No direct class in selected Cityscapes/ADE20K taxonomies; new pixel annotation required.
+  - id: 5
+    name: wall
+    color: [102, 102, 156]
+    definition: Visible solid vertical wall surface, interior or standalone exterior wall.
+    examples: [corridor wall, boundary wall]
+    exclusions: [door, window, whole building silhouette, fence]
+    cityscapes: [wall]
+    ade20k_zero_based: [0]
+  - id: 6
+    name: vegetation
+    color: [107, 142, 35]
+    definition: Visible living plant regions including trees, shrubs and grass.
+    examples: [tree canopy, lawn, shrubs]
+    exclusions: [soil, artificial plant of uncertain identity, terrain]
+    cityscapes: [vegetation]
+    ade20k_zero_based: [4, 9, 17]
+  - id: 7
+    name: person
+    color: [220, 20, 60]
+    definition: Visible human body and worn clothing, including riders.
+    examples: [pedestrian, wheelchair user, bicycle rider body]
+    exclusions: [bicycle, carried separate object, statue]
+    cityscapes: [person, rider]
+    ade20k_zero_based: [12]
+  - id: 8
+    name: vehicle
+    color: [0, 0, 142]
+    definition: Visible body of motor vehicles, bicycles and rail vehicles.
+    examples: [car, bus, truck, train, motorcycle, bicycle]
+    exclusions: [person riding, stroller of uncertain taxonomy, road]
+    cityscapes: [car, truck, bus, train, motorcycle, bicycle]
+    ade20k_zero_based: [20, 76, 80, 83, 102, 127]
+  - id: 9
+    name: door
+    color: [0, 180, 180]
+    definition: Identifiable door leaf and its frame, including glass doors.
+    examples: [closed door, visible open door leaf, glass entrance door]
+    exclusions: [window, doorway void, reflected person, wall]
+    cityscapes: []
+    ade20k_zero_based: [14]
+  - id: 10
+    name: other_background
+    color: [70, 130, 180]
+    definition: Explicitly identified sky, ceiling, bare terrain or fence outside target classes.
+    examples: [sky, ceiling, bare terrain, fence]
+    exclusions: [unknown object, generic obstacle, ambiguous building facade, unlabeled pixels]
+    cityscapes: [sky, terrain, fence]
+    ade20k_zero_based: [2, 5, 13, 32]
+specialized_detector_only:
+  classes: [pothole, pole, traffic_sign, obstacle, trash_can, curb_step, chair, table_desk, backpack, construction_barrier, handrail, cone, fire_extinguisher]
+  rationale: Hazard and traversability depend on context and geometry; generic obstacle has no stable mutually exclusive pixel definition.
+  metrics: [precision, recall, mAP50, mAP50-95]
+sam_detection_mapping:
+  person: 7
+  car: 8
+  motorcycle: 8
+  bus: 8
+  bicycle: 8
+  stairs: 3
+  ramp: 4
+  door: 9
+  glass_door: 9
+  # All other detection classes remain separate instances, with semantic pixels ignored.
+mapping_sources:
+  cityscapes: https://github.com/mcordts/cityscapesScripts/blob/master/cityscapesscripts/helpers/labels.py
+  ade20k: https://github.com/CSAILVision/semantic-segmentation-pytorch/blob/master/data/object150_info.csv
+  note: ADE20K CSV IDs are 1-based; listed IDs here are zero-based model output channels.

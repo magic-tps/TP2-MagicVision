@@ -1,0 +1,94 @@
+{
+  "closed_on_client_date": "2026-11-19",
+  "at_utc": "2026-11-19T05:24:10.783723+00:00",
+  "semantic_research_staging_approved": true,
+  "semantic_highest_miou_candidate": {
+    "label": "X original640",
+    "run": "x_native640",
+    "native150_miou": 0.5016563486056616,
+    "priority4_miou": 0.5831398477148092,
+    "gpu_total_median_ms": 17.27469999968889,
+    "checkpoint_bytes": 80929945,
+    "checkpoint": "C:\\Users\\User\\Desktop\\Tomas\\Tesis\\magicvision_ml_improvement\\models\\semantic_preparation\\yolo26x-sem-ade20k.pt",
+    "checkpoint_sha256": "aa51833f1aa5dc73b378d7ba99f914ef9fa82e434cb23d7b1705dd24bd33b621",
+    "passes_raw_validation_gate": true
+  },
+  "semantic_lower_cost_candidate": "models/integral_l_ade150/semantic_fp32.onnx",
+  "calibrated_trash_onnx_validation": {
+    "images": 257,
+    "split": "val",
+    "onnx_sha256": "9747416ea0c31e59a32c201d936ed4f8b364d66e7960a65c11074c0cf862a564",
+    "frozen_selection_sha256": "425dd44941a234c3bdcc303abc280c7a69d911e1c0f71dda0af4d6da641df1b6",
+    "threshold": 0.985,
+    "threshold_retuned": false,
+    "metrics": {
+      "precision": 0.9442644754674016,
+      "recall": 0.20421197828311058,
+      "iou": 0.20177978929327336,
+      "f1": 0.33580160207542403,
+      "tp_pixels": 187428,
+      "fp_pixels": 11063,
+      "fn_pixels": 730383,
+      "negative_images": 81,
+      "negative_image_positive_rate": 0.0
+    },
+    "pixel_agreement_pytorch": 0.9999987712624211,
+    "foreground_mask_iou_pytorch": 0.9995617592093532,
+    "mismatched_pixels": 87,
+    "calibrated_onnx_passed": true,
+    "test281_used": false,
+    "physical_android_tested": false
+  },
+  "negative_audit_scope": "Known annotated regions only; void255 excluded; no positive recall inferred",
+  "detector_head_promoted": false,
+  "detector_fusion_promoted": false,
+  "int8_promoted": false,
+  "android_semantic_integration_approved": false,
+  "physical_android_tested": false,
+  "apk_engineering_candidate": {
+    "apk": "C:\\Users\\User\\Desktop\\Tomas\\Tesis\\01_app_magicvision_final\\MagicVision_1.1.4_PREPROCESADO.apk",
+    "bytes": 205275811,
+    "sha256": "cb721d72268e5f78c2b531d3f2f4f551cadb144f438af116817e0bc38025e57d",
+    "native_abis": [
+      "arm64-v8a"
+    ],
+    "models": {
+      "assets/flutter_assets/assets/models/best.onnx": {
+        "old": "4054bf1fce3b2c56c3f3600d619115353f3077f6a3b636e4cd1cb13f01f25ab1",
+        "new": "4054bf1fce3b2c56c3f3600d619115353f3077f6a3b636e4cd1cb13f01f25ab1"
+      },
+      "assets/flutter_assets/assets/models/yolo26m-depth.onnx": {
+        "old": "5f4b0db1f2770f57ed306f09c1f8f076098151239020be2692fc0045d139ebad",
+        "new": "5f4b0db1f2770f57ed306f09c1f8f076098151239020be2692fc0045d139ebad"
+      },
+      "assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/tflite_langid.tflite": {
+        "old": "7f931f6f7c1dd0ec591ace7780df91645a450fafc83505f3ff45ce5ef7c8441b",
+        "new": "7f931f6f7c1dd0ec591ace7780df91645a450fafc83505f3ff45ce5ef7c8441b"
+      },
+      "assets/mlkit-google-ocr-models/gocr/layout/line_clustering_custom_ops/model.tflite": {
+        "old": "ecda697ed244c5762410e0497878eabcda5f8b0682fb7c3800cd88a7f45dd8e6",
+        "new": "ecda697ed244c5762410e0497878eabcda5f8b0682fb7c3800cd88a7f45dd8e6"
+      },
+      "assets/mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite": {
+        "old": "f42197e656972c330bb9f092edbe298b4a6c2fcd808ff6d614381311f8dd22a7",
+        "new": "f42197e656972c330bb9f092edbe298b4a6c2fcd808ff6d614381311f8dd22a7"
+      },
+      "assets/mlkit-google-ocr-models/taser/detector/rpn_text_detector_mobile_space_to_depth_quantized_mbv2_v1.tflite": {
+        "old": "eb811a1290738f131e4005d8a1d63ef21770866414b847190a932f0b56c0d18f",
+        "new": "eb811a1290738f131e4005d8a1d63ef21770866414b847190a932f0b56c0d18f"
+      }
+    },
+    "all_model_weights_unchanged": true,
+    "phone_validated": false,
+    "signature_v2_verified": true,
+    "same_signing_certificate_as_1_1_3": true,
+    "version_name": "1.1.4",
+    "android_version_code": 2006,
+    "flutter_tests_passed": 176,
+    "flutter_tests_skipped": 1,
+    "flutter_analyze_issues": 0,
+    "compiled_dart_sha256": "db9897f55030bf524b5d0a4f8e6f0be58ce6bccc6748b57633b962312cc2d8af"
+  },
+  "original_detector_weights_retained": true,
+  "source_policy_sha256": "598ec3aac98ad521aabd944ef1e1c55b131cb5ba5b3455e6ca2d540ab0d4d66a"
+}

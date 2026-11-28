@@ -1,0 +1,58 @@
+{
+  "opencv_version": "5.0.0",
+  "reference": "cv2.resize INTER_LINEAR; Python round; RGB uint8; letterbox640 padding114",
+  "scope": "Preprocessing parity only, never segmentation annotations or model accuracy.",
+  "fixtures": [
+    {
+      "name": "odd_1280x853",
+      "input": "odd_1280x853_input.png",
+      "expected": "odd_1280x853_opencv.png",
+      "input_sha256": "89e48666b6634ca68e9e9a773cd56188af4585c6799d6887cd79427fb8ae72f1",
+      "expected_sha256": "c507ec508ef05d25b5e80386fbc63b43faefd4adba1a90217803d68f7a2545b6",
+      "source_width": 1280,
+      "source_height": 853,
+      "opencv_resized_width": 640,
+      "opencv_resized_height": 426,
+      "pad_left": 0,
+      "pad_top": 107,
+      "origin": {
+        "source": "synthetic geometry/RGB fixture"
+      }
+    },
+    {
+      "name": "upscale_rgb",
+      "input": "upscale_rgb_input.png",
+      "expected": "upscale_rgb_opencv.png",
+      "input_sha256": "666890b741b4a609c74fc59f299c7707be7954c7946a16ba49e0d1cf2fceb960",
+      "expected_sha256": "589b2249eb3f5e0c67211febc8133269607ea664e05e9af4cdbd2542036e4ede",
+      "source_width": 3,
+      "source_height": 2,
+      "opencv_resized_width": 640,
+      "opencv_resized_height": 427,
+      "pad_left": 0,
+      "pad_top": 106,
+      "origin": {
+        "source": "synthetic geometry/RGB fixture"
+      }
+    },
+    {
+      "name": "ade_validation_photo",
+      "input": "ade_validation_photo_input.png",
+      "expected": "ade_validation_photo_opencv.png",
+      "input_sha256": "3e2437db285c6dea4316cb10f8f57994fee48b240d7f85ca096b9aaca24ca14e",
+      "expected_sha256": "bf9da296d247d0de577b1104147fa4115172ee9dc77cc51fe7006847b5db95ae",
+      "source_width": 768,
+      "source_height": 512,
+      "opencv_resized_width": 640,
+      "opencv_resized_height": 427,
+      "pad_left": 0,
+      "pad_top": 106,
+      "origin": {
+        "source": "ADE20K_original",
+        "id": "ADE_val_00000009",
+        "source_jpeg_sha256": "c37754db05c11784d13a5d7b75089368d9641272b9843e1838074f02419b0f7e",
+        "source_archive_sha256": "7ff1be44964418441f542a7cc1e1a650e7dc0fc275f5d23252bc9bbdbc977b29"
+      }
+    }
+  ]
+}

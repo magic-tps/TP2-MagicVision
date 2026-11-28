@@ -1,0 +1,5 @@
+# Depth first appeared in 8.4.104; pin the inspected, tested predictor revision.
+ultralytics==8.4.159
+flask==3.1.3
+waitress==3.0.2
+pillow==12.1.1
